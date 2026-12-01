@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Geist_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const mono = Geist_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -30,7 +33,9 @@ export const metadata: Metadata = {
     "vision-based navigation",
     "UAV navigation",
     "drone navigation",
-    "EW-congested environments",
+    "GNSS jamming",
+    "GPS spoofing",
+    "anti-jamming drone navigation",
     "MAVLink",
     "NMEA",
     "PX4",
@@ -46,7 +51,7 @@ export const metadata: Metadata = {
     url: "/",
     title: SITE.title,
     description: SITE.description,
-    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Stride Dynamics — Navigate the modern battlefield. Visual Positioning System for UAVs." }],
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Stride Dynamics — visual positioning for drones when GNSS is jammed, spoofed or gone." }],
   },
   twitter: {
     card: "summary_large_image",
@@ -63,8 +68,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0e14",
-  colorScheme: "dark",
+  themeColor: "#F4F2EE",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +77,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
