@@ -10,7 +10,7 @@ import { PRODUCTS, type Product } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "VPS Mini, VPS Flagship and VPS Thermal: visual positioning modules for drones in GNSS-denied environments. Compare all three.",
+  description: "VPS Mini and VPS Flagship: visual positioning modules for drones in GNSS-denied environments. Compare both.",
   alternates: { canonical: "/products" },
 };
 
@@ -31,7 +31,7 @@ const ROWS: [string, (p: Product) => string | null][] = [
 export default function Products() {
   return (
     <>
-      <PageHero label="Products" title={[<>Three products.</>, <><em>One stack.</em></>]} lead="Same navigation core in all three. What changes is the camera, the range and how small it gets." />
+      <PageHero title={[<>Two products.</>, <><em>One stack.</em></>]} lead="Same navigation core in both. What changes is the size, the range and the altitude it's built for." />
 
       <section className="sec">
         <div className="wrap">
@@ -43,7 +43,7 @@ export default function Products() {
 
       <section className="sec alt" id="compare">
         <div className="wrap">
-          <Head label="Compare" title="One table." note="Specs we haven't published yet are marked “On request”. Ask and we'll send the datasheet." />
+          <Head title="Mini or Flagship?" note="Specs we haven't published yet are marked “On request”. Ask and we'll send the datasheet." />
           <Reveal className="tbl-wrap">
             <table className="tbl">
               <thead>
@@ -54,7 +54,6 @@ export default function Products() {
                       <div style={{ background: p.dark ? "#11161d" : "var(--paper)", display: "inline-block", padding: 8, marginBottom: 12 }}>
                         <Image src="/images/module.png" alt="" width={120} height={80} />
                       </div>
-                      <p className="mono" style={{ fontSize: 12, color: "var(--mut)" }}>{p.no}</p>
                       <p className="pn">{p.name}</p>
                       <Status s={p.status} />
                     </td>
@@ -79,7 +78,7 @@ export default function Products() {
           </Reveal>
           <Reveal className="made" >
             <div><b>Still not sure? Tell us your drone.</b><span>Airframe, weight, autopilot, mission. Four answers, one recommendation.</span></div>
-            <Link href="/integration#fit" className="btn btn-or">Which one fits me? <span className="ar">→</span></Link>
+            <Link href="/contact?type=oem" className="btn btn-or">Which one fits me? <span className="ar">→</span></Link>
           </Reveal>
         </div>
       </section>

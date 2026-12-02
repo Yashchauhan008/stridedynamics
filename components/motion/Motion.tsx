@@ -71,12 +71,29 @@ export default function Motion() {
     };
 
     // Wait until React has hydrated the page (the layout hydrates first), then touch the DOM.
+    const seen = new WeakSet<Element>();
+    const scan = () => {
+      document.querySelectorAll<HTMLElement>(".reveal, .sh, [data-in]").forEach((el) => {
+        if (seen.has(el) || el.classList.contains("in")) return;
+        seen.add(el);
+        if (reduce) el.classList.add("in");
+        else io.observe(el);
+      });
+      pEls = Array.from(document.querySelectorAll<HTMLElement>("[data-p]"));
+      if (reduce) pEls.forEach((el) => el.style.setProperty("--p", "1"));
+    };
+    // Pages can stream in after the route change (and the old page stays hidden in the DOM),
+    // so keep watching for new elements instead of scanning once.
+    let pending = 0;
+    const mo = new MutationObserver(() => {
+      if (pending) return;
+      pending = requestAnimationFrame(() => { pending = 0; scan(); });
+    });
     const start = () => {
       if (started) return;
       started = true;
-      document.querySelectorAll<HTMLElement>(".reveal, .sh, [data-in]").forEach((el) => (reduce ? el.classList.add("in") : io.observe(el)));
-      pEls = Array.from(document.querySelectorAll<HTMLElement>("[data-p]"));
-      if (reduce) pEls.forEach((el) => el.style.setProperty("--p", "1"));
+      scan();
+      mo.observe(document.body, { childList: true, subtree: true });
       raf = requestAnimationFrame(tick);
     };
     const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 700 }) : window.setTimeout(start, 120);
@@ -85,6 +102,8 @@ export default function Motion() {
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       io.disconnect();
+      mo.disconnect();
+      cancelAnimationFrame(pending);
       cancelAnimationFrame(raf);
     };
   }, [path]);

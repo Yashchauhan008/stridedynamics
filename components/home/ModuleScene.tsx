@@ -33,7 +33,6 @@ export default function ModuleScene() {
       <div className="pin-in">
         <div className="wrap ms-grid">
           <div className="ms-copy">
-            <p className="label"><b>02.2</b>The module</p>
             <h3 id="ms-h" className="h3">One box. Bolt it under. Fly.</h3>
             <ol className="ms-steps">
               {STEPS.map((s, i) => (
@@ -91,7 +90,6 @@ export default function ModuleScene() {
                 </g>
               ))}
             </svg>
-            <span className="ms-tag mono">STRIDE VPS · ALL-IN-ONE</span>
           </div>
         </div>
       </div>

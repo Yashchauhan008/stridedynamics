@@ -8,7 +8,6 @@ export default function Privacy() {
   return (
     <section className="phero">
       <div className="wrap legal">
-        <p className="label">Legal</p>
         <h1 className="h2">Privacy policy</h1>
         <p style={{ color: "var(--mut)" }}>Last updated: December 2026</p>
         <h2>Who we are</h2>

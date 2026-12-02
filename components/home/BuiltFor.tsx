@@ -10,7 +10,7 @@ const TABS = [
     k: "For drone OEMs",
     h: "Will it fit my drone?",
     li: ["Works with ArduPilot and PX4", "Low weight, low power draw", "Our engineers help you integrate"],
-    cta: "Integrate it", href: "/integration",
+    cta: "Check my airframe", href: "/contact?type=oem",
     img: "/images/cad.jpg", alt: "CAD drawing of the VPS module mounted on a multirotor", pos: "50% 50%",
   },
   {
@@ -24,7 +24,7 @@ const TABS = [
     k: "For operators",
     h: "Will my team need retraining?",
     li: ["Same GCS, same workflow", "Indoors, mines, under canopy", "Plug in and fly"],
-    cta: "See applications", href: "/applications",
+    cta: "See case studies", href: "/case-studies",
     img: "/images/module.png", alt: "Stride VPS module", pos: "50% 50%",
   },
 ];

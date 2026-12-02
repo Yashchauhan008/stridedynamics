@@ -55,7 +55,6 @@ function Form({ initialType = CONTACT_TYPES[0], initialRole = "" }: { initialTyp
 
   return (
     <form className="form" onSubmit={send}>
-      <p className="label">Send to engineering</p>
       <h3>Tell us what you fly.</h3>
       <p>Airframe, autopilot and what you need. We route it to the right person.</p>
       <div className="fields">

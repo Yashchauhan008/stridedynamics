@@ -34,7 +34,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="phero">
         <div className="wrap prod-hero">
           <Reveal className={`prod-shot ${p.dark ? "dark" : ""}`}>
-            <span className="mono tl">PRODUCTS / {p.no}</span>
             {/* TODO: product-specific render / 360° turn */}
             <Image src="/images/module.png" alt={`${p.name} module render`} width={1800} height={1200} priority sizes="(max-width: 900px) 90vw, 50vw" />
             <span className="mono br">STRIDE {p.name.toUpperCase()}</span>
@@ -72,7 +71,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <section className="sec dark-sec">
         <div className="wrap">
-          <Head label="In the air" title={`Watch ${p.name.replace("VPS ", "")} hold the line.`} note="GNSS switched off mid-flight. The drone keeps flying the mission and lands on its mark." />
+          <Head title={`Watch ${p.name.replace("VPS ", "")} hold the line.`} note="GNSS switched off mid-flight. The drone keeps flying the mission and lands on its mark." />
           <Reveal><VideoFrame src={shipping ? MEDIA.flightDemo : null} poster={MEDIA.poster} tag={`${p.name.toUpperCase()} · FLIGHT DEMO`} caption={shipping ? "GNSS off. Mission on." : "Test footage after trials"} /></Reveal>
         </div>
       </section>
@@ -80,22 +79,20 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="sec">
         <div className="wrap fgrid">
           <Reveal className="box">
-            <p className="label">What&apos;s in the box</p>
             <h2 className="h3" style={{ margin: "18px 0 28px" }}>Everything to fly today.</h2>
             <ul>{BOX.map((b) => <li key={b}>{b === "module" ? `${p.name} module` : b}<span>×1</span></li>)}</ul>
           </Reveal>
           <Reveal>
-            <p className="label">FAQ</p>
             <h2 className="h3" style={{ margin: "18px 0 12px" }}>Asked before buying.</h2>
             <Faq items={p.faq} />
           </Reveal>
         </div>
         <div className="wrap" style={{ marginTop: "clamp(64px, 8vw, 100px)" }}>
-          <div className="cols3">
+          <div className="cols2">
             {others.map((o) => (
-              <Link key={o.slug} href={`/products/${o.slug}`} className="card"><p className="k"><span>Also in the lineup</span><Status s={o.status} /></p><h3 style={{ marginBottom: 0 }}>{o.name} →</h3></Link>
+              <Link key={o.slug} href={`/products/${o.slug}`} className="card"><p className="k"><Status s={o.status} /></p><h3 style={{ marginBottom: 0 }}>{o.name} →</h3></Link>
             ))}
-            <Link href="/products#compare" className="card ink"><p className="k"><b>Not sure?</b></p><h3 style={{ marginBottom: 0 }}>Compare all three →</h3></Link>
+            <Link href="/products#compare" className="card ink"><h3 style={{ marginBottom: 0 }}>Compare Mini and Flagship →</h3></Link>
           </div>
         </div>
       </section>

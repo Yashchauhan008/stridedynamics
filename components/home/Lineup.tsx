@@ -34,7 +34,6 @@ export default function Lineup({ products }: { products: Product[] }) {
     <section ref={ref} className="lu pin" data-p="pin" style={{ ["--n" as string]: products.length }} aria-label="Product lineup">
       <div className="pin-in">
         <div className="wrap lu-top">
-          <p className="label"><b>02.3</b>The lineup</p>
           <p className="lu-count mono">
             <b>0{i + 1}</b> / 0{products.length}
             <span className="lu-bar"><i style={{ transform: `scaleX(${(i + 1) / products.length})` }} /></span>
@@ -49,7 +48,7 @@ export default function Lineup({ products }: { products: Product[] }) {
               </h3>
               <div className="wrap lu-grid">
                 <div className="lu-l">
-                  <p className="mode mono">VPS · {p.mode}</p>
+                  <p className="mode mono">{p.mode}</p>
                   <Status s={p.status} />
                   <p className="tl">{p.tagline}</p>
                   <p className="sum">{p.summary}</p>

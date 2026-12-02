@@ -17,7 +17,6 @@ export default function Contact() {
       <section className="phero">
         <div className="wrap cols2" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
           <div>
-            <p className="label">Contact</p>
             <h1 className="h1">Talk to<br /><em>engineering.</em></h1>
             <p className="lead" style={{ marginTop: 26 }}>Not a sales inbox. Your message goes to the engineer who&apos;ll do the work.</p>
             <div className="promise"><b>24h</b><span>An engineer replies within 24 hours.</span></div>
@@ -30,7 +29,6 @@ export default function Contact() {
       <section className="sec alt">
         <div className="wrap split" style={{ gridTemplateColumns: "1fr 1.5fr", alignItems: "stretch" }}>
           <div>
-            <p className="label">Visit</p>
             <h2 className="h2" style={{ marginTop: 22, fontSize: "clamp(36px, 4.4vw, 56px)" }}>Rajkot, Gujarat.</h2>
             <p style={{ color: "var(--mut)", fontSize: 17, marginTop: 22 }}>{SITE.legalName}<br />SUSEC, Rajkot<br />Gujarat, India</p>
             <p className="mono" style={{ color: "var(--or-ink)", fontSize: 12, letterSpacing: ".12em", marginTop: 20 }}>22.3039° N · 70.8022° E</p>

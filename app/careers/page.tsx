@@ -20,7 +20,7 @@ const WHY = [
 export default function Careers() {
   return (
     <>
-      <PageHero label="Careers" title={[<>Build what keeps</>, <><em>drones flying.</em></>]} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
+      <PageHero title={[<>Build what keeps</>, <><em>drones flying.</em></>]} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
 
       <section className="sec">
         <div className="wrap cols3">
@@ -32,7 +32,7 @@ export default function Careers() {
 
       <section className="sec alt" id="roles">
         <div className="wrap">
-          <Head label="Open roles" title="Who we're hiring." note="Don't see your role? Write to us anyway. Good engineers make their own openings." />
+          <Head title="Who we're hiring." note="Don't see your role? Write to us anyway. Good engineers make their own openings." />
           <div style={{ display: "grid", gap: 16 }}>
             {ROLES.map((r) => (
               <Reveal className="role" key={r.title}>
@@ -54,7 +54,7 @@ export default function Careers() {
 
       <section className="sec">
         <div className="wrap">
-          <Head label="Life at Stride" title={[<>Bench in the morning.</>, <>Field by evening.</>]} />
+          <Head title={[<>Bench in the morning.</>, <>Field by evening.</>]} />
           <Reveal className="gallery">
             <div className="ph">Team photo</div><div className="ph">Team photo</div><div className="ph">Field test photo</div>
           </Reveal>

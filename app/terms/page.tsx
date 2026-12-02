@@ -8,7 +8,6 @@ export default function Terms() {
   return (
     <section className="phero">
       <div className="wrap legal">
-        <p className="label">Legal</p>
         <h1 className="h2">Terms of use</h1>
         <p style={{ color: "var(--mut)" }}>Last updated: December 2026</p>
         <h2>Using this site</h2>

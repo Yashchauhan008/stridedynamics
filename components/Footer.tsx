@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 
 const COLS = [
-  { h: "Products", links: [["VPS Mini", "/products/mini"], ["VPS Flagship", "/products/flagship"], ["VPS Thermal", "/products/thermal"], ["Compare", "/products#compare"]] },
-  { h: "Company", links: [["Technology", "/technology"], ["Integration", "/integration"], ["Applications", "/applications"], ["About", "/about"], ["Careers", "/careers"]] },
-  { h: "Resources", links: [["Investor relations", "/investors"], ["Patents & IP", "/investors#ip"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
+  { h: "Products", links: [["VPS Mini", "/products/mini"], ["VPS Flagship", "/products/flagship"], ["Compare", "/products#compare"]] },
+  { h: "Company", links: [["Technology", "/technology"], ["Case studies", "/case-studies"], ["About", "/about"], ["Careers", "/careers"]] },
+  { h: "Legal", links: [["Privacy", "/privacy"], ["Terms", "/terms"]] },
   { h: "Contact", links: [["Talk to engineering", "/contact"], [SITE.email, `mailto:${SITE.email}`], ["LinkedIn", SITE.linkedin]] },
 ] as const;
 

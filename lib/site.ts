@@ -19,10 +19,9 @@ export const SITE = {
 export const NAV = [
   { href: "/technology", label: "Technology" },
   { href: "/products", label: "Products" },
-  { href: "/integration", label: "Integration" },
-  { href: "/applications", label: "Applications" },
+  { href: "/case-studies", label: "Case studies" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
 ];
 
-export const ROUTES = ["/", "/technology", "/products", "/products/mini", "/products/flagship", "/products/thermal", "/integration", "/applications", "/about", "/careers", "/contact", "/investors", "/privacy", "/terms"];
+export const ROUTES = ["/", "/technology", "/products", "/products/mini", "/products/flagship", "/case-studies", "/about", "/careers", "/contact", "/privacy", "/terms"];

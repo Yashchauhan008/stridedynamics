@@ -58,7 +58,6 @@ export default function Home() {
       <section className="hero">
         <HeroFeed video={MEDIA.heroVideo} poster={MEDIA.poster} />
         <div className="wrap hero-copy">
-          <p className="label hero-k reveal">{"// Visual positioning system for drones"}</p>
           <SplitHead as="h1" className="h1 hero-h" lines={["Lose GNSS.", <em key="e">Not the mission.</em>]} delay={150} />
           <p className="lead reveal" style={{ transitionDelay: "450ms" }}>Stride VPS gives drones their position from cameras, not satellites. Jammed, spoofed or no signal, they keep navigating.</p>
           <div className="btns reveal" style={{ transitionDelay: "600ms" }}>
@@ -89,26 +88,24 @@ export default function Home() {
       {/* 3 · THE PROBLEM — big title, then Delian mission-profile maps for Jammed and Spoofed. */}
       <section className="problem" id="problem">
         <div className="wrap prob-head">
-          <Head no="01" label="The problem" title={["Why drones", "get lost."]} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
+          <Head title={["Why drones", "get lost."]} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
         </div>
         <div className="wrap threats">
           <article className="threat" data-p="draw">
             <div className="t-copy">
-              <p className="mono k"><span>01</span>Jamming</p>
               <SplitHead as="h3" className="t-h" lines={["Jammed."]} />
               <p className="reveal">Noise drowns out the satellite signal. The drone loses its position, and often the pilot&apos;s link with it.</p>
               <ul className="reveal"><li>Navigation fails</li><li>Communication fails</li><li>Crash or emergency landing</li></ul>
             </div>
-            <div className="t-map"><JamMap /><span className="t-tag mono">MISSION PROFILE · THROUGH JAMMING</span></div>
+            <div className="t-map"><JamMap /></div>
           </article>
           <article className="threat flip" data-p="draw">
             <div className="t-copy">
-              <p className="mono k"><span>02</span>Spoofing</p>
               <SplitHead as="h3" className="t-h" lines={["Spoofed."]} />
               <p className="reveal">A fake signal tells the drone it&apos;s somewhere else. It believes it, and flies confidently to the wrong place.</p>
               <ul className="reveal"><li>Position looks healthy</li><li>Drone drifts off the route</li><li>Mission lost without a warning</li></ul>
             </div>
-            <div className="t-map"><SpoofMap /><span className="t-tag mono">MISSION PROFILE · UNDER SPOOFING</span></div>
+            <div className="t-map"><SpoofMap /></div>
           </article>
           <div className="blind reveal">
             <p>It&apos;s like walking blindfolded. <span>Without a backup, the autopilot is only guessing.</span></p>
@@ -120,7 +117,7 @@ export default function Home() {
       {/* 4 · THE SOLUTION — Beijan pipeline: VPS → FC with live packets and a boot log */}
       <section className="sec solution" id="solution">
         <div className="wrap">
-          <Head no="02" label="The solution" title={["Navigate", <em key="e">by sight.</em>]} note="Satellites can be jammed. The ground under your drone can't. VPS reads it and hands the position to the autopilot you already fly." />
+          <Head title={["Navigate", <em key="e">by sight.</em>]} note="Satellites can be jammed. The ground under your drone can't. VPS reads it and hands the position to the autopilot you already fly." />
           <div className="pipe reveal">
             <div className="node star"><small className="mono">On your drone</small><b>Stride VPS</b><span>Cameras + compute + sensors</span></div>
             <div className="wire"><span className="mono">MAVLink · NMEA</span><i /><i /><i /></div>
@@ -135,12 +132,12 @@ export default function Home() {
       {/* 5 · PROOF — Delian dashboard: camera, map, telemetry, one playhead. Steps highlight in sync. */}
       <section className="sec proof" id="proof">
         <div className="wrap">
-          <Head no="03" label="Proof · flight test" title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
+          <Head title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
           <div className="reveal"><Replay video={MEDIA.flightDemo} poster={MEDIA.poster} /></div>
           <ol className="explain" data-in>
-            <li><p className="t mono">01 · GNSS ON</p><p>The drone flies its mission on satellites, like any other day.</p></li>
-            <li><p className="t mono">02 · GNSS CUT</p><p>We switch satellite positioning off mid-flight. On a normal drone, drift starts here.</p></li>
-            <li><p className="t mono">03 · VPS HOLDS</p><p>Stride VPS keeps feeding position. The drone finishes the route and lands on its mark.</p></li>
+            <li><p className="t mono">GNSS on</p><p>The drone flies its mission on satellites, like any other day.</p></li>
+            <li><p className="t mono">GNSS cut</p><p>We switch satellite positioning off mid-flight. On a normal drone, drift starts here.</p></li>
+            <li><p className="t mono">VPS holds</p><p>Stride VPS keeps feeding position. The drone finishes the route and lands on its mark.</p></li>
           </ol>
         </div>
       </section>
@@ -148,7 +145,7 @@ export default function Home() {
       {/* 6 · BUILT FOR — Theseus tabbed panel */}
       <section className="sec" id="built-for">
         <div className="wrap">
-          <Head no="04" label="Built for" title="Who flies with Stride." />
+          <Head title="Who flies with Stride." />
           <BuiltFor />
         </div>
       </section>
@@ -156,10 +153,10 @@ export default function Home() {
       {/* 7 · OUR DEVELOPMENTS — Sarus line, Vector expanding panels, Centurion process strip */}
       <section className="sec white" id="ground-up">
         <div className="wrap">
-          <Head no="05" label="Our developments · built from the ground up" title={["Every part.", "Every line of code.", <em key="e">Made in India.</em>]} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
+          <Head title={["Every part.", "Every line of code.", <em key="e">Made in India.</em>]} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
           <GroundUp />
           <div className="proc reveal" aria-label="How we build">
-            {BUILD.map((b, i) => <span key={b} style={{ ["--i" as string]: i }}><b className="mono">0{i + 1}</b>{b}</span>)}
+            {BUILD.map((b, i) => <span key={b} style={{ ["--i" as string]: i }}>{b}</span>)}
           </div>
           <div className="creds reveal">
             <span className="chip">IIT Kanpur Aerospace founders</span>
@@ -174,8 +171,6 @@ export default function Home() {
       <section className="sec" id="faq">
         <div className="wrap fgrid">
           <div className="side">
-            <span className="ghost" aria-hidden="true">06</span>
-            <p className="label reveal"><b>[ 06 ]</b>FAQ</p>
             <SplitHead lines={["Straight", "answers."]} />
             <p className="reveal">The questions OEMs and field teams ask us first.</p>
             <Link href="/contact" className="tlink reveal">Ask an engineer <span>→</span></Link>
