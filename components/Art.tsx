@@ -195,8 +195,8 @@ export function MatchArt() {
         <clipPath id="r"><rect x={220} y={40} width={160} height={260} /></clipPath>
       </defs>
       <rect width={400} height={340} fill="#11161D" />
-      <image href="/images/terrain.png" x={-220} y={-200} width={720} height={540} clipPath="url(#l)" preserveAspectRatio="xMidYMid slice" style={{ filter: "invert(1)" }} />
-      <image href="/images/terrain.png" x={-20} y={-200} width={720} height={540} clipPath="url(#r)" preserveAspectRatio="xMidYMid slice" style={{ filter: "invert(1) sepia(.6)" }} opacity={0.85} />
+      <image href="/images/ground.jpg" x={-200} y={-160} width={720} height={412} clipPath="url(#l)" preserveAspectRatio="xMidYMid slice" style={{ filter: "brightness(1.5)" }} />
+      <image href="/images/ground.jpg" x={0} y={-160} width={720} height={412} clipPath="url(#r)" preserveAspectRatio="xMidYMid slice" style={{ filter: "grayscale(1) brightness(1.6) contrast(1.2)" }} opacity={0.85} />
       <rect x={20} y={40} width={160} height={260} fill="none" stroke="#fff" strokeOpacity={0.5} />
       <rect x={220} y={40} width={160} height={260} fill="none" stroke="#fff" strokeOpacity={0.5} />
       <g stroke={OR} strokeWidth={1.2} fill="none">
@@ -260,7 +260,7 @@ export function TrackArt() {
   return (
     <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width={800} height={460} fill="#0B0F14" />
-      <image href="/images/terrain.png" x={-100} y={-300} width={1000} height={760} preserveAspectRatio="xMidYMid slice" style={{ filter: "invert(1)" }} />
+      <image href="/images/ground.jpg" x={-100} y={-200} width={1000} height={573} preserveAspectRatio="xMidYMid slice" style={{ filter: "brightness(1.4)" }} />
       <g stroke={OR} fill="none">
         {pts.map(([x, y], i) => (
           <g key={i}>

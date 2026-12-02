@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function Investors() {
   return (
     <>
-      <PageHero label="Investor relations" title={<>Navigation that<br /><em>can&apos;t be jammed.</em></>} lead="GNSS jamming and spoofing are now routine wherever drones fly near conflict. Stride builds the backup every autonomous drone will need, designed and made in India.">
+      <PageHero label="Investor relations" title={[<>Navigation that</>, <><em>can&apos;t be jammed.</em></>]} lead="GNSS jamming and spoofing are now routine wherever drones fly near conflict. Stride builds the backup every autonomous drone will need, designed and made in India.">
         <div className="btns"><Link href="/contact?type=investor" className="btn btn-or">Contact the founders <span className="ar">→</span></Link></div>
       </PageHero>
       <section className="numbers" aria-label="Traction">

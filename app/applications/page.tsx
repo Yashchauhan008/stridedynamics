@@ -19,14 +19,14 @@ const APPS = [
 export default function Applications() {
   return (
     <>
-      <PageHero label="Applications" title={<>Wherever GNSS<br /><em>can&apos;t be trusted.</em></>} lead="Three situations, one answer. If your drone flies where the signal is jammed, faked or simply missing, this page is for you." />
+      <PageHero label="Applications" title={[<>Wherever GNSS</>, <><em>can&apos;t be trusted.</em></>]} lead="Three situations, one answer. If your drone flies where the signal is jammed, faked or simply missing, this page is for you." />
 
       <section className="sec">
         <div className="wrap cols3">
           {APPS.map((a, i) => (
             <Reveal key={a.k} className="card" delay={i * 100}>
               <div className="frame" style={{ aspectRatio: "4 / 3", margin: "calc(-1 * clamp(26px, 3vw, 38px)) calc(-1 * clamp(26px, 3vw, 38px)) 0", border: "none", borderBottom: "1px solid var(--line)" }}>
-                <div style={{ position: "absolute", inset: 0, background: "url(/images/terrain.png) center bottom/cover", filter: a.f, backgroundPosition: `${30 + i * 25}% 100%` }} />
+                <div style={{ position: "absolute", inset: 0, background: "url(/images/ground.jpg) center/cover", filter: a.f, backgroundPosition: `${30 + i * 25}% 100%` }} />
                 <span className="lab">0{i + 1} · {a.k.toUpperCase()}</span>
               </div>
               <h3>{a.h}</h3>
@@ -54,7 +54,7 @@ export default function Applications() {
         </div>
       </section>
 
-      <Cta title={<>Flying somewhere<br />GNSS can&apos;t reach?</>} text="Tell us the mission. We'll tell you honestly whether VPS fits it." />
+      <Cta title={[<>Flying somewhere</>, <>GNSS can&apos;t reach?</>]} text="Tell us the mission. We'll tell you honestly whether VPS fits it." />
     </>
   );
 }

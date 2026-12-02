@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, JetBrains_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono, Barlow_Condensed } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Motion from "@/components/motion/Motion";
+import Script from "next/script";
+import "lenis/dist/lenis.css";
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./motion.css";
 
 const poppins = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+const display = Barlow_Condensed({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 const mono = JetBrains_Mono({
@@ -76,12 +86,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${mono.variable} ${display.variable}`}>
       <body>
+        <Script id="js-flag" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <Motion />
       </body>
     </html>
   );

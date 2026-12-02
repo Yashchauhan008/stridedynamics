@@ -276,7 +276,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .dark-sec .head > p, .dark-sec .lead { color: var(--dmut); }
 .vframe { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--dline); background: #0d1218; }
 .vframe video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vframe .still { position: absolute; inset: 0; background: url(/images/terrain.png) center bottom/cover; filter: invert(1) brightness(.9); }
+.vframe .still { position: absolute; inset: 0; background: url(/images/ground.jpg) center/cover; }
 .vframe .shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,15,20,.85), rgba(11,15,20,0) 45%); }
 .vframe .tag { position: absolute; left: 20px; top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: #c8ced6; background: rgba(11,15,20,.6); padding: 6px 10px; }
 .vframe .soon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; color: #fff; }

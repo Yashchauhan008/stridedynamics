@@ -26,7 +26,7 @@ const STEPS = [
 export default function Integration() {
   return (
     <>
-      <PageHero label="Integration" title={<>From box to<br /><em>first flight.</em></>} lead="VPS talks MAVLink to ArduPilot and PX4. No new GCS, no new workflow. And our engineers stay on call till you're flying.">
+      <PageHero label="Integration" title={[<>From box to</>, <><em>first flight.</em></>]} lead="VPS talks MAVLink to ArduPilot and PX4. No new GCS, no new workflow. And our engineers stay on call till you're flying.">
         <div className="btns"><a href="#fit" className="btn btn-or">Free fit check <span className="ar">↓</span></a></div>
       </PageHero>
 
@@ -74,7 +74,7 @@ export default function Integration() {
         </div>
       </section>
 
-      <Cta title={<>Stuck on a step?<br />Talk to the engineer.</>} text="Not a ticket queue. The person who wrote the integration docs replies." />
+      <Cta title={[<>Stuck on a step?</>, <>Talk to the engineer.</>]} text="Not a ticket queue. The person who wrote the integration docs replies." />
     </>
   );
 }

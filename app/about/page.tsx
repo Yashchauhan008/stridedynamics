@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHero label="About" title={<>Made in India.<br /><em>Proven in the field.</em></>} lead="Drones were getting cheaper and smarter. Their navigation still hung on a satellite signal anyone could jam. We thought that was the weakest link, so we started fixing it, from the circuit board up." />
+      <PageHero label="About" title={[<>Made in India.</>, <><em>Proven in the field.</em></>]} lead="Drones were getting cheaper and smarter. Their navigation still hung on a satellite signal anyone could jam. We thought that was the weakest link, so we started fixing it, from the circuit board up." />
 
       <section className="sec">
         <div className="wrap">
-          <Head no="01" label="Founders" title={<>Two aerospace engineers.<br />One stubborn problem.</>} note="Both from IIT Kanpur Aerospace. Both spent years in UAVs and robotics before starting Stride." />
+          <Head no="01" label="Founders" title={[<>Two aerospace engineers.</>, <>One stubborn problem.</>]} note="Both from IIT Kanpur Aerospace. Both spent years in UAVs and robotics before starting Stride." />
           <div style={{ display: "grid", gap: 24 }}>
             {FOUNDERS.map((f, i) => (
               <Reveal className="founder" key={f.role}>
@@ -70,7 +70,7 @@ export default function About() {
         </div>
       </section>
 
-      <Cta title={<>Come see it<br />in Rajkot.</>} text="Customers, partners and investors are welcome to visit. Tell us when." button="Plan a visit" />
+      <Cta title={[<>Come see it</>, <>in Rajkot.</>]} text="Customers, partners and investors are welcome to visit. Tell us when." button="Plan a visit" />
     </>
   );
 }

@@ -19,7 +19,7 @@ export const MEDIA = {
   heroVideo: null as string | null,
   /** 60–90 s flight demo with GNSS cut + telemetry burned into the video. TODO: real footage */
   flightDemo: null as string | null,
-  poster: "/images/terrain.png",
+  poster: "/images/ground.jpg",
 };
 
 export const AIRFRAMES = ["Quadcopter", "Hexacopter", "Octocopter", "Fixed-wing", "Hybrid VTOL", "FPV", "ArduPilot", "PX4", "MAVLink", "NMEA"];

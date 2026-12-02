@@ -31,7 +31,7 @@ const ROWS: [string, (p: Product) => string | null][] = [
 export default function Products() {
   return (
     <>
-      <PageHero label="Products" title={<>Three products.<br /><em>One stack.</em></>} lead="Same navigation core in all three. What changes is the camera, the range and how small it gets." />
+      <PageHero label="Products" title={[<>Three products.</>, <><em>One stack.</em></>]} lead="Same navigation core in all three. What changes is the camera, the range and how small it gets." />
 
       <section className="sec">
         <div className="wrap">

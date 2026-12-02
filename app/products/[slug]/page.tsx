@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         </div>
       </section>
 
-      <Cta title={<>Want {p.name.replace("VPS ", "")} on<br />your drone?</>} text="Tell us the airframe. We'll tell you if it fits, what it weighs on your build, and when we can ship." button={shipping ? "Get a quote" : "Register interest"} href="/contact?type=oem" />
+      <Cta title={[<>Want {p.name.replace("VPS ", "")} on</>, <>your drone?</>]} text="Tell us the airframe. We'll tell you if it fits, what it weighs on your build, and when we can ship." button={shipping ? "Get a quote" : "Register interest"} href="/contact?type=oem" />
     </>
   );
 }

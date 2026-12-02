@@ -1,12 +1,16 @@
-import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import Head from "@/components/Head";
 import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
-import ProductCard from "@/components/ProductCard";
-import VideoFrame from "@/components/VideoFrame";
-import { HeroHud, JamArt, SpoofArt, PcbArt, MatchArt, Icons } from "@/components/Art";
+import SplitHead from "@/components/motion/SplitHead";
+import Count from "@/components/motion/Count";
+import HeroFeed from "@/components/home/HeroFeed";
+import { JamMap, SpoofMap } from "@/components/home/MissionMap";
+import ModuleScene from "@/components/home/ModuleScene";
+import Lineup from "@/components/home/Lineup";
+import Replay from "@/components/home/Replay";
+import BuiltFor from "@/components/home/BuiltFor";
+import GroundUp from "@/components/home/GroundUp";
 import { NUMBERS, AIRFRAMES, PRODUCTS, HOME_FAQ, MEDIA } from "@/lib/data";
 import { SITE, SITE_URL } from "@/lib/site";
 
@@ -41,189 +45,147 @@ const JSON_LD = {
   ],
 };
 
-const BUILT_FOR = [
-  { icon: Icons.oem, h: "Drone OEMs", q: "“Will it fit my drone?”", li: ["Works with ArduPilot and PX4", "Low weight, low power draw", "Our engineers help you integrate"], cta: "Integrate it", href: "/integration" },
-  { icon: Icons.shield, h: "Defence & Security", q: "“Does it hold up in the field?”", li: ["Keeps navigating through jamming and spoofing", "Made in India, end to end", "Field-tested with Indian users"], cta: "Request a briefing", href: "/contact?type=defence" },
-  { icon: Icons.target, h: "Operators", q: "“Will my team need retraining?”", li: ["Same GCS, same workflow", "Indoors, mines, under canopy", "Plug in and fly"], cta: "See applications", href: "/applications" },
-];
+const MARQUEE = ["Quadcopter", "Hexacopter", "Octocopter", "Fixed-wing", "Hybrid VTOL", "FPV", "ArduPilot", "PX4", "MAVLink", "NMEA"];
+const TERMINAL = ["> vps.boot ........................ OK", "> cameras ......................... OK", "> features locked ................. OK", "> position fix .................... VISION", "> mavlink → flight controller ..... STREAMING"];
+const BUILD = ["Design", "Machine", "Assemble", "Flash", "Flight-test"];
 
 export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
-      {/* 1 · HOOK — looping flight video + crosshair, one-line headline, one-line subline */}
+      {/* 1 · HOOK — Theseus: camera-down flight feed + crosshair + HUD. Centurion: punchy headline rising in. */}
       <section className="hero">
-        <div className="hero-media" aria-hidden="true">
-          {MEDIA.heroVideo ? (
-            <video src={MEDIA.heroVideo} poster={MEDIA.poster} autoPlay muted loop playsInline />
-          ) : (
-            <div className="still" />
-          )}
-        </div>
-        <div className="hero-shade" />
-        <HeroHud />
+        <HeroFeed video={MEDIA.heroVideo} poster={MEDIA.poster} />
         <div className="wrap hero-copy">
-          <h1>Lose GNSS.<br /><em>Not the mission.</em></h1>
-          <p className="lead">Stride VPS gives drones their position from cameras, not satellites. <b>Jammed, spoofed or no signal, they keep navigating.</b></p>
-          <div className="btns">
+          <p className="label hero-k reveal">{"// Visual positioning system for drones"}</p>
+          <SplitHead as="h1" className="h1 hero-h" lines={["Lose GNSS.", <em key="e">Not the mission.</em>]} delay={150} />
+          <p className="lead reveal" style={{ transitionDelay: "450ms" }}>Stride VPS gives drones their position from cameras, not satellites. Jammed, spoofed or no signal, they keep navigating.</p>
+          <div className="btns reveal" style={{ transitionDelay: "600ms" }}>
             <a href="#proof" className="btn btn-or">See it fly <span className="ar">↓</span></a>
-            <Link href="/contact" className="btn btn-line">Talk to engineering <span className="ar">→</span></Link>
+            <Link href="/contact" className="btn btn-ghost">Talk to engineering <span className="ar">→</span></Link>
           </div>
-          <div className="hero-meta"><span><i />Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span></div>
         </div>
+        <div className="hero-meta wrap mono"><span><i />Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
       </section>
 
-      {/* 2 · NUMBERS + airframe ticker */}
+      {/* 2 · NUMBERS — Kokasa stat grid with count-up, Arkin big condensed marquee */}
       <section className="numbers" aria-label="Stride in numbers">
         <div className="wrap ngrid">
-          {NUMBERS.map((n) => (
-            <div className="n" key={n.label}>
-              <div className="v">{n.value}{n.plus && <sup>+</sup>}</div>
-              <div className="l">{n.label}</div>
+          {NUMBERS.map((n, i) => (
+            <div className="n reveal" key={n.label} style={{ transitionDelay: `${i * 90}ms` }}>
+              <div className="v"><Count value={n.value} />{n.plus && <sup>+</sup>}</div>
+              <div className="l mono">{n.label}</div>
             </div>
           ))}
         </div>
-        <div className="ticker" aria-label={`Flies on: ${AIRFRAMES.join(", ")}`}>
-          <div className="lab">FLIES ON</div>
-          <div className="track" aria-hidden="true">
-            {[0, 1].map((k) => <ul key={k}>{AIRFRAMES.map((a) => <li key={a}>{a}</li>)}</ul>)}
+        <div className="marq" aria-label={`Flies on: ${AIRFRAMES.join(", ")}`}>
+          <div className="marq-t" aria-hidden="true">
+            {[0, 1].map((k) => <span key={k}>{MARQUEE.map((a) => <b key={a}>{a}<i>+</i></b>)}</span>)}
           </div>
         </div>
       </section>
 
-      {/* 4 · THE PROBLEM — jammed and spoofed, one explainer each */}
-      <section className="sec problem" id="problem">
-        <div className="wrap">
-          <Head no="01" label="The problem" title={<>Why drones<br />get lost.</>} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
-          <div className="threats">
-            <Reveal className="threat">
-              <div className="art"><JamArt /></div>
-              <div className="body">
-                <div className="k"><span>01</span><b>JAMMING</b></div>
-                <h3 className="h3">Jammed.</h3>
-                <p>Noise drowns out the satellite signal. The drone loses its position, and often the pilot&apos;s link with it.</p>
-                <ul><li>Navigation fails</li><li>Communication fails</li><li>Crash or emergency landing</li></ul>
-              </div>
-            </Reveal>
-            <Reveal className="threat" delay={120}>
-              <div className="art"><SpoofArt /></div>
-              <div className="body">
-                <div className="k"><span>02</span><b>SPOOFING</b></div>
-                <h3 className="h3">Spoofed.</h3>
-                <p>A fake signal tells the drone it&apos;s somewhere else. It believes it, and flies confidently to the wrong place.</p>
-                <ul><li>Position looks healthy</li><li>Drone drifts off the route</li><li>Mission lost without a warning</li></ul>
-              </div>
-            </Reveal>
-          </div>
-          <Reveal className="blind">
+      {/* 3 · THE PROBLEM — big title, then Delian mission-profile maps for Jammed and Spoofed. */}
+      <section className="problem" id="problem">
+        <div className="wrap prob-head">
+          <Head no="01" label="The problem" title={["Why drones", "get lost."]} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
+        </div>
+        <div className="wrap threats">
+          <article className="threat" data-p="draw">
+            <div className="t-copy">
+              <p className="mono k"><span>01</span>Jamming</p>
+              <SplitHead as="h3" className="t-h" lines={["Jammed."]} />
+              <p className="reveal">Noise drowns out the satellite signal. The drone loses its position, and often the pilot&apos;s link with it.</p>
+              <ul className="reveal"><li>Navigation fails</li><li>Communication fails</li><li>Crash or emergency landing</li></ul>
+            </div>
+            <div className="t-map"><JamMap /><span className="t-tag mono">MISSION PROFILE · THROUGH JAMMING</span></div>
+          </article>
+          <article className="threat flip" data-p="draw">
+            <div className="t-copy">
+              <p className="mono k"><span>02</span>Spoofing</p>
+              <SplitHead as="h3" className="t-h" lines={["Spoofed."]} />
+              <p className="reveal">A fake signal tells the drone it&apos;s somewhere else. It believes it, and flies confidently to the wrong place.</p>
+              <ul className="reveal"><li>Position looks healthy</li><li>Drone drifts off the route</li><li>Mission lost without a warning</li></ul>
+            </div>
+            <div className="t-map"><SpoofMap /><span className="t-tag mono">MISSION PROFILE · UNDER SPOOFING</span></div>
+          </article>
+          <div className="blind reveal">
             <p>It&apos;s like walking blindfolded. <span>Without a backup, the autopilot is only guessing.</span></p>
-            <Link href="/technology" className="btn btn-ghost sm">How the threats work <span className="ar">→</span></Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 5 + 6 · THE SOLUTION — VPS → FC, all-in-one module, three lineups */}
-      <section className="sec alt" id="solution">
-        <div className="wrap">
-          <Head no="02" label="The solution" title={<>Navigate <em>by sight.</em></>} note="Satellites can be jammed. The ground under your drone can't. VPS reads it and hands the position to the autopilot you already fly." />
-          <Reveal className="flow" >
-            <div className="node star"><small>On your drone</small><b>Stride VPS</b><span>Cameras + compute + sensors</span></div>
-            <div className="wire"><i /><span>MAVLink · NMEA</span></div>
-            <div className="node"><small>Flight controller</small><b>ArduPilot / PX4</b><span>Unchanged. Same GCS.</span></div>
-          </Reveal>
-          <Reveal className="aio">
-            <div><b>All-in-one</b><p>Cameras, edge computer, precision IMU and barometer in one module.</p></div>
-            <div><b>Plug and play</b><p>Wire it to the flight controller, set a few params, fly.</p></div>
-            <div><b>On board</b><p>Every calculation runs on the module. Nothing to jam.</p></div>
-            <div><b>Backs up GNSS</b><p>Takes over the moment satellites go quiet or lie.</p></div>
-          </Reveal>
-
-          <div style={{ marginTop: "clamp(72px, 9vw, 120px)" }}>
-            <Reveal><p className="label" style={{ marginBottom: 22 }}><b>03</b>The lineup</p></Reveal>
-            <div className="lineup">
-              {PRODUCTS.map((p, i) => <Reveal key={p.slug} delay={i * 100} className="lineup-item"><ProductCard p={p} /></Reveal>)}
-            </div>
+            <Link href="/technology" className="tlink">How the threats work <span>→</span></Link>
           </div>
         </div>
       </section>
 
-      {/* 7 · PROOF — flight test video, data embedded in the video itself */}
-      <section className="sec dark-sec" id="proof">
+      {/* 4 · THE SOLUTION — Beijan pipeline: VPS → FC with live packets and a boot log */}
+      <section className="sec solution" id="solution">
         <div className="wrap">
-          <Head no="04" label="Proof" title={<>We cut the GNSS.<br />Watch what happens.</>} note="One real flight, unedited. Satellite positioning is switched off mid-mission. The telemetry on screen comes straight from the flight log." />
-          <Reveal>
-            <VideoFrame src={MEDIA.flightDemo} poster={MEDIA.poster} tag="FLIGHT TEST · UNEDITED" caption="GNSS off. Mission on." right="TELEMETRY BURNED INTO VIDEO" />
-            <div className="explain">
-              <div><p className="t">01 · GNSS ON</p><p>The drone flies its mission on satellites, like any other day.</p></div>
-              <div><p className="t">02 · GNSS CUT</p><p>We switch satellite positioning off mid-flight. On a normal drone, drift starts here.</p></div>
-              <div><p className="t">03 · VPS HOLDS</p><p>Stride VPS keeps feeding position. The drone finishes the route and lands on its mark.</p></div>
-            </div>
-          </Reveal>
+          <Head no="02" label="The solution" title={["Navigate", <em key="e">by sight.</em>]} note="Satellites can be jammed. The ground under your drone can't. VPS reads it and hands the position to the autopilot you already fly." />
+          <div className="pipe reveal">
+            <div className="node star"><small className="mono">On your drone</small><b>Stride VPS</b><span>Cameras + compute + sensors</span></div>
+            <div className="wire"><span className="mono">MAVLink · NMEA</span><i /><i /><i /></div>
+            <div className="node"><small className="mono">Flight controller</small><b>ArduPilot / PX4</b><span>Unchanged. Same GCS.</span></div>
+            <pre className="term mono" data-in aria-label="Module boot log">{TERMINAL.map((l, i) => <span key={l} style={{ animationDelay: `${0.4 + i * 0.45}s` }}>{l}</span>)}</pre>
+          </div>
+        </div>
+      </section>
+      <ModuleScene />
+      <Lineup products={PRODUCTS} />
+
+      {/* 5 · PROOF — Delian dashboard: camera, map, telemetry, one playhead. Steps highlight in sync. */}
+      <section className="sec proof" id="proof">
+        <div className="wrap">
+          <Head no="03" label="Proof · flight test" title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
+          <div className="reveal"><Replay video={MEDIA.flightDemo} poster={MEDIA.poster} /></div>
+          <ol className="explain" data-in>
+            <li><p className="t mono">01 · GNSS ON</p><p>The drone flies its mission on satellites, like any other day.</p></li>
+            <li><p className="t mono">02 · GNSS CUT</p><p>We switch satellite positioning off mid-flight. On a normal drone, drift starts here.</p></li>
+            <li><p className="t mono">03 · VPS HOLDS</p><p>Stride VPS keeps feeding position. The drone finishes the route and lands on its mark.</p></li>
+          </ol>
         </div>
       </section>
 
-      {/* WHO IT'S FOR */}
+      {/* 6 · BUILT FOR — Theseus tabbed panel */}
       <section className="sec" id="built-for">
         <div className="wrap">
-          <Head no="05" label="Built for" title="Who flies with Stride." />
-          <Reveal className="bgrid">
-            {BUILT_FOR.map((b) => (
-              <div className="bc" key={b.h}>
-                <div className="ic">{b.icon}</div>
-                <h3>{b.h}</h3>
-                <p className="q">{b.q}</p>
-                <ul>{b.li.map((l) => <li key={l}>{l}</li>)}</ul>
-                <Link href={b.href} className="tlink">{b.cta} <span>→</span></Link>
-              </div>
-            ))}
-          </Reveal>
+          <Head no="04" label="Built for" title="Who flies with Stride." />
+          <BuiltFor />
         </div>
       </section>
 
-      {/* 8 · BUILT FROM THE GROUND UP — mechanical, embedded, software */}
+      {/* 7 · OUR DEVELOPMENTS — Sarus line, Vector expanding panels, Centurion process strip */}
       <section className="sec white" id="ground-up">
         <div className="wrap">
-          <Head no="06" label="Our developments" title={<>Built from<br />the ground up.</>} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
-          <div className="ground">
-            <Reveal className="gcard">
-              <div className="gimg"><span className="k">MECHANICAL</span><Image src="/images/cad.jpg" alt="CAD drawing of the VPS module mounted on a multirotor" width={1559} height={1169} sizes="(max-width: 900px) 90vw, 30vw" /></div>
-              <h3>Mechanical</h3><p>Enclosures designed and machined for flight: light, rigid, cool.</p>
-            </Reveal>
-            <Reveal className="gcard" delay={100}>
-              <div className="gimg"><span className="k">EMBEDDED</span><PcbArt /></div>
-              <h3>Embedded</h3><p>Our own boards and firmware, tuned for real-time navigation.</p>
-            </Reveal>
-            <Reveal className="gcard" delay={200}>
-              <div className="gimg"><span className="k">SOFTWARE</span><MatchArt /></div>
-              <h3>Software</h3><p>Feature tracking and map matching that turn pixels into position.</p>
-            </Reveal>
+          <Head no="05" label="Our developments · built from the ground up" title={["Every part.", "Every line of code.", <em key="e">Made in India.</em>]} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
+          <GroundUp />
+          <div className="proc reveal" aria-label="How we build">
+            {BUILD.map((b, i) => <span key={b} style={{ ["--i" as string]: i }}><b className="mono">0{i + 1}</b>{b}</span>)}
           </div>
-          <Reveal className="creds">
-            <span className="label">Credentials</span>
+          <div className="creds reveal">
             <span className="chip">IIT Kanpur Aerospace founders</span>
             <span className="chip">Incubated at SUSEC, Rajkot</span>
             <span className="chip">Made in India</span>
             <span className="chip">1,000+ flight hours</span>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 9 · FAQ (news archived for now) */}
+      {/* 8 · FAQ — Arkin numbered accordion with ghost number */}
       <section className="sec" id="faq">
         <div className="wrap fgrid">
-          <Reveal className="side">
-            <p className="label"><b>07</b>FAQ</p>
-            <h2 className="h2" style={{ marginTop: 22 }}>Straight answers.</h2>
-            <p>The questions OEMs and field teams ask us first.</p>
-            <Link href="/contact" className="tlink">Ask an engineer <span>→</span></Link>
-          </Reveal>
-          <Reveal><Faq items={HOME_FAQ} /></Reveal>
+          <div className="side">
+            <span className="ghost" aria-hidden="true">06</span>
+            <p className="label reveal"><b>[ 06 ]</b>FAQ</p>
+            <SplitHead lines={["Straight", "answers."]} />
+            <p className="reveal">The questions OEMs and field teams ask us first.</p>
+            <Link href="/contact" className="tlink reveal">Ask an engineer <span>→</span></Link>
+          </div>
+          <div className="reveal"><Faq items={HOME_FAQ} /></div>
         </div>
       </section>
 
-      {/* 10 · TALK TO US — one button */}
-      <Cta title={<>Bring your drone.<br />We&apos;ll switch off the GNSS.</>} text="Tell us your airframe and autopilot. An engineer, not a salesperson, replies within 24 hours." />
+      {/* 9 · TALK TO US — Centurion scale, one button */}
+      <Cta title={["Bring your drone.", <em key="e">We&apos;ll switch off the GNSS.</em>]} text="Tell us your airframe and autopilot. An engineer, not a salesperson, replies within 24 hours." />
     </>
   );
 }

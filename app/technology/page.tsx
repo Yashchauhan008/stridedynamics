@@ -31,7 +31,7 @@ const STEPS = [
 export default function Technology() {
   return (
     <>
-      <PageHero label="Technology" title={<>Easy to jam.<br /><em>Impossible to hide.</em></>} lead="GNSS (GPS) signals are faint by the time they reach your drone, so they're easy to drown out or fake. The ground under your drone can't be jammed, spoofed or switched off. So that's what we navigate on.">
+      <PageHero label="Technology" title={[<>Easy to jam.</>, <><em>Impossible to hide.</em></>]} lead="GNSS (GPS) signals are faint by the time they reach your drone, so they're easy to drown out or fake. The ground under your drone can't be jammed, spoofed or switched off. So that's what we navigate on.">
         <nav className="crumbs" aria-label="On this page">
           <a href="#threats">01 The threats</a><a href="#what-happens">02 What happens</a><a href="#how">03 How VPS works</a><a href="#day-night">04 Day vs night</a><a href="#products">05 The products</a>
         </nav>
@@ -92,13 +92,13 @@ export default function Technology() {
           <Head no="04" label="Day vs night" title="Same ground. Different eyes." note="Daylight cameras need light and texture. Thermal reads heat, so the ground stays visible after dark." />
           <div className="cols2">
             <Reveal>
-              <div className="frame" style={{ aspectRatio: "4 / 3", background: "url(/images/terrain.png) center bottom/cover" }}><span className="lab">EO · DAYLIGHT CAMERA</span></div>
+              <div className="frame" style={{ aspectRatio: "4 / 3", background: "url(/images/ground.jpg) center/cover" }}><span className="lab">EO · DAYLIGHT CAMERA</span></div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, marginTop: 20 }}>
                 <div><b style={{ fontSize: 21 }}>VPS Mini · VPS Flagship</b><p style={{ color: "var(--mut)" }}>Daylight operations</p></div><Status s="Shipping" />
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <div className="frame" style={{ aspectRatio: "4 / 3" }}><div style={{ position: "absolute", inset: 0, background: "url(/images/terrain.png) center bottom/cover", filter: "grayscale(1) invert(1) contrast(1.4) sepia(.6) hue-rotate(-25deg)" }} /><span className="lab">LWIR · THERMAL CAMERA</span></div>
+              <div className="frame" style={{ aspectRatio: "4 / 3" }}><div style={{ position: "absolute", inset: 0, background: "url(/images/ground.jpg) center/cover", filter: "grayscale(1) contrast(1.6) brightness(1.3) sepia(.7) hue-rotate(-25deg)" }} /><span className="lab">LWIR · THERMAL CAMERA</span></div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, marginTop: 20 }}>
                 <div><b style={{ fontSize: 21 }}>VPS Thermal</b><p style={{ color: "var(--mut)" }}>Day and night operations</p></div><Status s="In testing" />
               </div>
@@ -109,7 +109,7 @@ export default function Technology() {
 
       <section className="sec" id="products">
         <div className="wrap">
-          <Head no="05" label="The products" title={<>Three questions.<br />Three answers.</>} note="Every product exists because a customer asked us one of these." />
+          <Head no="05" label="The products" title={[<>Three questions.</>, <>Three answers.</>]} note="Every product exists because a customer asked us one of these." />
           <div className="cols3">
             {PRODUCTS.map((p, i) => (
               <Reveal className={`card ${p.dark ? "ink" : ""}`} key={p.slug} delay={i * 100}>
@@ -124,7 +124,7 @@ export default function Technology() {
         </div>
       </section>
 
-      <Cta title={<>Want the deep dive?<br />Ask the people who built it.</>} text="Our engineers will walk you through the flight logs, on a call or in person in Rajkot." />
+      <Cta title={[<>Want the deep dive?</>, <>Ask the people who built it.</>]} text="Our engineers will walk you through the flight logs, on a call or in person in Rajkot." />
     </>
   );
 }

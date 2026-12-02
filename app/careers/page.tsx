@@ -20,7 +20,7 @@ const WHY = [
 export default function Careers() {
   return (
     <>
-      <PageHero label="Careers" title={<>Build what keeps<br /><em>drones flying.</em></>} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
+      <PageHero label="Careers" title={[<>Build what keeps</>, <><em>drones flying.</em></>]} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
 
       <section className="sec">
         <div className="wrap cols3">
@@ -54,7 +54,7 @@ export default function Careers() {
 
       <section className="sec">
         <div className="wrap">
-          <Head label="Life at Stride" title={<>Bench in the morning.<br />Field by evening.</>} />
+          <Head label="Life at Stride" title={[<>Bench in the morning.</>, <>Field by evening.</>]} />
           <Reveal className="gallery">
             <div className="ph">Team photo</div><div className="ph">Team photo</div><div className="ph">Field test photo</div>
           </Reveal>
