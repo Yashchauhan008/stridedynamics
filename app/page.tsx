@@ -5,7 +5,7 @@ import Cta from "@/components/Cta";
 import SplitHead from "@/components/motion/SplitHead";
 import Count from "@/components/motion/Count";
 import HeroFeed from "@/components/home/HeroFeed";
-import { JamMap, SpoofMap } from "@/components/home/MissionMap";
+import ThreatScene from "@/components/home/ThreatScene";
 import ModuleScene from "@/components/home/ModuleScene";
 import Lineup from "@/components/home/Lineup";
 import Replay from "@/components/home/Replay";
@@ -54,16 +54,18 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
-      {/* 1 · HOOK — Theseus: camera-down flight feed + crosshair + HUD. Centurion: punchy headline rising in. */}
+      {/* 1 · HOOK — light theme: full-screen live camera feed (GNSS ok → jammed → VPS lock), fading to paper behind the headline. */}
       <section className="hero">
         <HeroFeed video={MEDIA.heroVideo} poster={MEDIA.poster} />
-        <div className="wrap hero-copy">
+        <div className="wrap hero-grid">
+        <div className="hero-copy">
           <SplitHead as="h1" className="h1 hero-h" lines={["Lose GNSS.", <em key="e">Not the mission.</em>]} delay={150} />
           <p className="lead reveal" style={{ transitionDelay: "450ms" }}>Stride VPS gives drones their position from cameras, not satellites. Jammed, spoofed or no signal, they keep navigating.</p>
           <div className="btns reveal" style={{ transitionDelay: "600ms" }}>
             <a href="#proof" className="btn btn-or">See it fly <span className="ar">↓</span></a>
-            <Link href="/contact" className="btn btn-ghost">Talk to engineering <span className="ar">→</span></Link>
+            <Link href="/contact" className="btn btn-line">Talk to engineering <span className="ar">→</span></Link>
           </div>
+        </div>
         </div>
         <div className="hero-meta wrap mono"><span><i />Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
       </section>
@@ -97,7 +99,7 @@ export default function Home() {
               <p className="reveal">Noise drowns out the satellite signal. The drone loses its position, and often the pilot&apos;s link with it.</p>
               <ul className="reveal"><li>Navigation fails</li><li>Communication fails</li><li>Crash or emergency landing</li></ul>
             </div>
-            <div className="t-map"><JamMap /></div>
+            <div className="t-map ts-wrap"><ThreatScene mode="jam" /></div>
           </article>
           <article className="threat flip" data-p="draw">
             <div className="t-copy">
@@ -105,7 +107,7 @@ export default function Home() {
               <p className="reveal">A fake signal tells the drone it&apos;s somewhere else. It believes it, and flies confidently to the wrong place.</p>
               <ul className="reveal"><li>Position looks healthy</li><li>Drone drifts off the route</li><li>Mission lost without a warning</li></ul>
             </div>
-            <div className="t-map"><SpoofMap /></div>
+            <div className="t-map ts-wrap"><ThreatScene mode="spoof" /></div>
           </article>
           <div className="blind reveal">
             <p>It&apos;s like walking blindfolded. <span>Without a backup, the autopilot is only guessing.</span></p>

@@ -1,36 +1,41 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import GroundFeed from "@/components/home/GroundFeed";
 
 /**
- * Hero background: real flight loop when we have it, otherwise the live ground feed.
- * Overlay: radar-sweep crosshair (Theseus / Beijan) + stacked HUD readouts (Theseus).
+ * Light-theme hero background: full-screen downward camera feed, fading into paper behind the headline.
+ * The ground slides under the drone and feature points track on it. No jamming loop.
+ * Uses the real flight loop instead of the canvas when MEDIA.heroVideo is set.
  */
 export default function HeroFeed({ video, poster }: { video: string | null; poster: string }) {
   const [n, setN] = useState(0);
+  const craft = useRef<HTMLDivElement>(null);
   const onCount = useCallback((c: number) => setN(c), []);
+
   return (
-    <div className="hero-media" aria-hidden="true">
-      {video ? <video src={video} poster={poster} autoPlay muted loop playsInline /> : <GroundFeed onCount={onCount} />}
-      <div className="hero-shade" />
-      <div className="xhair">
-        <div className="sweep" />
-        <svg viewBox="0 0 400 400">
-          <circle cx="200" cy="200" r="198" />
-          <circle cx="200" cy="200" r="130" className="dash" />
-          <circle cx="200" cy="200" r="60" />
-          <path d="M200 0v70M200 330v70M0 200h70M330 200h70" />
-          <path d="M188 200h24M200 188v24" className="c" />
-        </svg>
-        <span className="lock">VPS · POSITION LOCK</span>
+    <div className="hv" data-phase="vps" aria-hidden="true">
+      <div className="hv-screen">
+        {video ? <video src={video} poster={poster} autoPlay muted loop playsInline /> : <GroundFeed onCount={onCount} tone="cam" craft={craft} />}
+        <div className="hv-noise" />
+        {/* tracked aircraft: held in its lock box while the ground slides underneath */}
+        <div className="hv-lock" ref={craft}>
+          <span className="tag mono">S-1 · LOCKED</span>
+          <span className="box">
+            <span className="craft-dir">
+              <svg className="craft" viewBox="0 0 60 60">
+                <path d="M30 8v40M10 27h40M21 46h18" />
+                <path className="body" d="M30 6l2.6 5v34l-2.6 5-2.6-5V11z" />
+              </svg>
+            </span>
+          </span>
+        </div>
+        <div className="hv-fade" />
+        <div className="hv-top mono">
+          <span><i className="rec" />CAM 01 · DOWNWARD{video ? "" : ` · ${n || "—"} FEATURES`}</span>
+          <span className="chip">VPS LOCK</span>
+        </div>
       </div>
-      <div className="hud-stack">
-        <div><small>GNSS</small><b className="bad"><i />Denied</b></div>
-        <div><small>Position source</small><b>Vision</b></div>
-        <div><small>Features tracked</small><b className="num">{n || "—"}</b></div>
-      </div>
-      <div className="frame-br" />
     </div>
   );
 }

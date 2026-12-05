@@ -37,7 +37,7 @@ export default function Nav() {
   const isOn = (href: string) => path === href || path.startsWith(href + "/");
 
   return (
-    <header className={`topbar ${scrolled ? "scrolled" : path === "/" ? "on-dark" : ""} ${hidden && !open ? "hide" : ""} ${open ? "open" : ""}`}>
+    <header className={`topbar ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""} ${open ? "open" : ""}`}>
       <div className="wrap topbar-in">
         <Link href="/" className="brand" aria-label="Stride Dynamics home">
           <Image src="/images/logo.png" alt="Stride Dynamics" width={264} height={77} priority />

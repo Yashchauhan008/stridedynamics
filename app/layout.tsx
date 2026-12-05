@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, JetBrains_Mono, Barlow_Condensed } from "next/font/google";
+import { Poppins, Sora, Barlow_Condensed } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Motion from "@/components/motion/Motion";
@@ -9,7 +9,8 @@ import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./motion.css";
 
-const poppins = Poppins({
+// Type: Poppins (text), Barlow Condensed (headlines), Sora (buttons, nav, labels, telemetry)
+const sans = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -21,10 +22,9 @@ const display = Barlow_Condensed({
   weight: ["500", "600", "700"],
 });
 
-const mono = JetBrains_Mono({
+const mono = Sora({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -86,7 +86,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${mono.variable} ${display.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body>
         <Script id="js-flag" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
         <a className="skip" href="#main">Skip to content</a>
