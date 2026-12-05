@@ -21,7 +21,7 @@ export default function Replay({ video, poster }: { video: string | null; poster
     <div className="rp" data-in>
       <div className="rp-head mono">
         <span>STRIDE · MISSION REPLAY</span>
-        <span className="rp-ph"><i />GNSS <span className="sw"><b className="on">ON</b><b className="off">OFF</b></span></span>
+        <span className="rp-ph">GNSS <span className="sw"><b className="on">ON</b><b className="off">OFF</b></span></span>
         <span className="dim">ANIMATION · REAL FOOTAGE COMING</span>
       </div>
       <div className="rp-body">

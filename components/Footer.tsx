@@ -19,7 +19,7 @@ export default function Footer() {
               <Image src="/images/logo.png" alt="Stride Dynamics" width={280} height={81} />
             </Link>
             <p>Visual positioning for drones that have to keep flying when GNSS doesn&apos;t.</p>
-            <div className="coords">22.3039° N · 70.8022° E<br />Rajkot, Gujarat · India</div>
+            <div className="coords">Rajkot, Gujarat · India</div>
           </div>
           {COLS.map((c) => (
             <div key={c.h}>
