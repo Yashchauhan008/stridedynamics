@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
@@ -7,11 +9,8 @@ import Cta from "@/components/Cta";
 import { DriftMap, ErrorChart, TrackArt } from "@/components/Art";
 import { PRODUCTS } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Technology",
-  description: "How GNSS fails (jamming, spoofing, no signal) and how Stride's visual positioning system keeps drones navigating with cameras instead of satellites.",
-  alternates: { canonical: "/technology" },
-};
+export const metadata: Metadata = pageMeta("/technology", "Technology", "How GNSS fails (jamming, spoofing, no signal) and how Stride's visual positioning system keeps drones navigating with cameras instead of satellites.");
+const DESC = "How GNSS fails (jamming, spoofing, no signal) and how Stride's visual positioning system keeps drones navigating with cameras instead of satellites.";
 
 const THREATS = [
   { k: "Jamming", h: "Drowned out.", p: "Noise on the GNSS band. The receiver hears nothing, and the drone loses its position.", where: "Borders · conflict zones · near EW systems" },
@@ -30,6 +29,7 @@ const STEPS = [
 export default function Technology() {
   return (
     <>
+      <JsonLd path="/technology" name="Technology" description={DESC} type="WebPage" />
       <PageHero title={[<>Easy to jam.</>, <><em>Impossible to hide.</em></>]} lead="GNSS (GPS) signals are faint by the time they reach your drone, so they're easy to drown out or fake. The ground under your drone can't be jammed, spoofed or switched off. So that's what we navigate on.">
         <nav className="crumbs" aria-label="On this page">
           <a href="#threats">The threats</a><a href="#what-happens">What happens</a><a href="#how">How VPS works</a><a href="#products">The products</a>

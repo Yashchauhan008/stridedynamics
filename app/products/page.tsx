@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
@@ -8,11 +10,8 @@ import ProductCard from "@/components/ProductCard";
 import Status from "@/components/Status";
 import { PRODUCTS, type Product } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description: "VPS Mini and VPS Flagship: visual positioning modules for drones in GNSS-denied environments. Compare both.",
-  alternates: { canonical: "/products" },
-};
+export const metadata: Metadata = pageMeta("/products", "Products", "VPS Mini and VPS Flagship: visual positioning modules for drones in GNSS-denied environments. Compare both.");
+const DESC = "VPS Mini and VPS Flagship: visual positioning modules for drones in GNSS-denied environments. Compare both.";
 
 const ROWS: [string, (p: Product) => string | null][] = [
   ["Answers", (p) => p.question],
@@ -31,6 +30,7 @@ const ROWS: [string, (p: Product) => string | null][] = [
 export default function Products() {
   return (
     <>
+      <JsonLd path="/products" name="Products" description={DESC} type="CollectionPage" />
       <PageHero title={[<>Two products.</>, <><em>One stack.</em></>]} lead="Same navigation core in both. What changes is the size, the range and the altitude it's built for." />
 
       <section className="sec">

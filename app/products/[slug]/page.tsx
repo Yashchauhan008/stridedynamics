@@ -9,6 +9,8 @@ import Cta from "@/components/Cta";
 import Status from "@/components/Status";
 import VideoFrame from "@/components/VideoFrame";
 import { PRODUCTS, productBySlug, MEDIA } from "@/lib/data";
+import { pageMeta, SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -17,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
   const p = productBySlug((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.name}: ${p.tagline} ${p.summary}`, alternates: { canonical: `/products/${p.slug}` } };
+  return pageMeta(`/products/${p.slug}`, p.name, `${p.name}: ${p.tagline} ${p.summary}`);
 }
 
 const BOX = ["module", "Autopilot cable", "Mounting kit", "Quick-start guide"];
@@ -29,8 +31,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const others = PRODUCTS.filter((o) => o.slug !== p.slug);
   const specs: [string, string | null][] = [["Weight", p.weight], ["Power", p.power], ["Interface", "MAVLink"], ["Camera", p.light], ["Max altitude", p.maxAltitude]];
 
+  const url = `${SITE_URL}/products/${p.slug}`;
+  const product = {
+    "@type": "Product", "@id": `${url}#product`, name: `Stride ${p.name}`, description: `${p.tagline} ${p.summary}`,
+    brand: { "@id": `${SITE_URL}/#org` }, manufacturer: { "@id": `${SITE_URL}/#org` },
+    image: `${SITE_URL}/images/module.png`, url, category: "UAV navigation module",
+  };
   return (
     <>
+      <JsonLd path={`/products/${p.slug}`} name={p.name} description={`${p.tagline} ${p.summary}`} parents={[{ name: "Products", path: "/products" }]} extra={[product]} />
       <section className="phero">
         <div className="wrap prod-hero">
           <Reveal className={`prod-shot ${p.dark ? "dark" : ""}`}>

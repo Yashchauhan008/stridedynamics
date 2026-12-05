@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { SITE, pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms of use", description: "Terms for using the Stride Dynamics website.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMeta("/terms", "Terms of use", "Terms for using the Stride Dynamics website.");
+const DESC = "Terms for using the Stride Dynamics website.";
 
 // TODO: have this reviewed by counsel before launch.
 export default function Terms() {
   return (
+    <>
+    <JsonLd path="/terms" name="Terms of use" description={DESC} type="WebPage" />
     <section className="phero">
       <div className="wrap legal">
         <h1 className="h2">Terms of use</h1>
@@ -26,5 +30,6 @@ export default function Terms() {
         <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
     </section>
+    </>
   );
 }

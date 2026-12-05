@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
 import Reveal from "@/components/Reveal";
 import { ROLES } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.",
-  alternates: { canonical: "/careers" },
-};
+export const metadata: Metadata = pageMeta("/careers", "Careers", "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.");
+const DESC = "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.";
 
 const WHY = [
   { h: "It flies.", p: "What you build goes on a drone and into the field. You'll see it work, or fail, with your own eyes." },
@@ -20,6 +19,7 @@ const WHY = [
 export default function Careers() {
   return (
     <>
+      <JsonLd path="/careers" name="Careers" description={DESC} type="WebPage" />
       <PageHero title={[<>Build what keeps</>, <><em>drones flying.</em></>]} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
 
       <section className="sec">

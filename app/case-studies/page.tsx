@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Cta from "@/components/Cta";
 import { CASE_STUDIES } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Case studies",
-  description: "Stride VPS in the air: flight demonstrations and customer case studies of drones navigating without GNSS.",
-  alternates: { canonical: "/case-studies" },
-};
+export const metadata: Metadata = pageMeta("/case-studies", "Case studies", "Stride VPS in the air: flight demonstrations and customer case studies of drones navigating without GNSS.");
+const DESC = "Stride VPS in the air: flight demonstrations and customer case studies of drones navigating without GNSS.";
 
 export default function CaseStudies() {
   const [lead, ...rest] = CASE_STUDIES;
   return (
     <>
+      <JsonLd path="/case-studies" name="Case studies" description={DESC} type="CollectionPage" />
       <PageHero title={[<>Real flights.</>, <><em>No satellites.</em></>]} lead="Flight demonstrations of Stride VPS, from GNSS cut mid-mission to fully indoor flight. Customer case studies are added here once each customer clears them in writing." />
 
       <section className="sec">

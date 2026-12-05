@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
 import Reveal from "@/components/Reveal";
@@ -8,11 +10,8 @@ import GroundUp from "@/components/home/GroundUp";
 import { FOUNDERS, MILESTONES } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta("/about", "About", "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.");
+const DESC = "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.";
 
 const FACTS = [
   ["Company", SITE.legalName],
@@ -25,6 +24,7 @@ const FACTS = [
 export default function About() {
   return (
     <>
+      <JsonLd path="/about" name="About" description={DESC} type="AboutPage" />
       <PageHero title={[<>Made in India.</>, <><em>Proven in the field.</em></>]} lead="Drones were getting cheaper and smarter. Their navigation still hung on a satellite signal anyone could jam. We thought that was the weakest link, so we started fixing it, from the circuit board up." />
 
       {/* 1 · Company */}
