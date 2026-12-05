@@ -32,7 +32,7 @@ export default function HeroFeed({ video, poster }: { video: string | null; post
         </div>
         <div className="hv-fade" />
         <div className="hv-top mono">
-          <span><i className="rec" />CAM 01 · DOWNWARD{video ? "" : ` · ${n || "—"} FEATURES`}</span>
+          <span>CAM 01 · DOWNWARD{video ? "" : ` · ${n || "—"} FEATURES`}</span>
           <span className="chip">VPS LOCK</span>
         </div>
       </div>

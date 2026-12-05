@@ -67,7 +67,7 @@ export default function Home() {
           </div>
         </div>
         </div>
-        <div className="hero-meta wrap mono"><span><i />Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
+        <div className="hero-meta wrap mono"><span>Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
       </section>
 
       {/* 2 · NUMBERS — Kokasa stat grid with count-up, Arkin big condensed marquee */}
@@ -90,7 +90,7 @@ export default function Home() {
       {/* 3 · THE PROBLEM — big title, then Delian mission-profile maps for Jammed and Spoofed. */}
       <section className="problem" id="problem">
         <div className="wrap prob-head">
-          <Head title={["Why drones", "get lost."]} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
+          <Head kicker="Jamming & spoofing" title={["Why drones", "get lost."]} note="Most drones fly on GNSS (GPS). It's faint, easy to drown out and easy to fake. Near a border, a conflict zone or a busy city, every drone will face it." />
         </div>
         <div className="wrap threats">
           <article className="threat" data-p="draw">
@@ -134,7 +134,7 @@ export default function Home() {
       {/* 5 · PROOF — Delian dashboard: camera, map, telemetry, one playhead. Steps highlight in sync. */}
       <section className="sec proof" id="proof">
         <div className="wrap">
-          <Head title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
+          <Head kicker="GNSS-denied flight test" title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
           <div className="reveal"><Replay video={MEDIA.flightDemo} poster={MEDIA.poster} /></div>
           <ol className="explain" data-in>
             <li><p className="t mono">GNSS on</p><p>The drone flies its mission on satellites, like any other day.</p></li>
@@ -147,7 +147,7 @@ export default function Home() {
       {/* 6 · BUILT FOR — Theseus tabbed panel */}
       <section className="sec" id="built-for">
         <div className="wrap">
-          <Head title="Who flies with Stride." />
+          <Head kicker="OEMs · Defence · Operators" title="Who flies with Stride." />
           <BuiltFor />
         </div>
       </section>
@@ -155,7 +155,7 @@ export default function Home() {
       {/* 7 · OUR DEVELOPMENTS — Sarus line, Vector expanding panels, Centurion process strip */}
       <section className="sec white" id="ground-up">
         <div className="wrap">
-          <Head title={["Every part.", "Every line of code.", <em key="e">Made in India.</em>]} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
+          <Head kicker="Designed & built in Rajkot" title={["Every part.", "Every line of code.", <em key="e">Made in India.</em>]} note="We design the enclosure, the boards and the software ourselves. Full control over the product, and over how fast it scales." />
           <GroundUp />
           <div className="proc reveal" aria-label="How we build">
             {BUILD.map((b, i) => <span key={b} style={{ ["--i" as string]: i }}>{b}</span>)}
@@ -173,6 +173,7 @@ export default function Home() {
       <section className="sec" id="faq">
         <div className="wrap fgrid">
           <div className="side">
+            <p className="kicker">FAQ</p>
             <SplitHead lines={["Straight", "answers."]} />
             <p className="reveal">The questions OEMs and field teams ask us first.</p>
             <Link href="/contact" className="tlink reveal">Ask an engineer <span>→</span></Link>

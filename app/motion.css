@@ -739,3 +739,16 @@ html .cta .reveal, html.js .cta .sh .ln > span { opacity: 1; transform: none; tr
 @keyframes craft-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @media (max-width: 960px) { .hv-lock { left: 62%; top: 74%; } }
 @media (prefers-reduced-motion: reduce) { .hv-lock, .hv-lock .box, .hv-lock .craft { animation: none; } }
+
+/* ---------- section kickers: short, specific section names (no numbers) ---------- */
+.kicker { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--or-ink); }
+.kicker.red { color: var(--red); }
+.head .kicker { margin-bottom: 4px; }
+/* threat titles sit under the section heading, so one step smaller */
+.t-h { font-size: clamp(56px, 6.6vw, 108px); margin: 6px 0 18px; }
+/* terminal output stays truly monospaced so the dot leaders line up */
+pre.term, pre.term span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+/* no status dots before labels (chips, hero meta, telemetry) */
+.status::before, .hud-stack b.bad i { display: none; }
+.status { gap: 0; }
