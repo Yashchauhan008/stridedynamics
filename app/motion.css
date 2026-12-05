@@ -527,12 +527,6 @@ html.js .term span { opacity: 0; }
    ========================================================= */
 .phero { background: var(--paper); }
 .phero::after { content: none; }
-.phero-grid { position: absolute; right: var(--pad); top: 120px; width: min(34vw, 420px); aspect-ratio: 1; pointer-events: none; opacity: .9; background:
-  radial-gradient(circle, transparent 0 30%, rgba(232, 93, 47, .5) 30.2% 30.6%, transparent 31% 60%, rgba(11, 15, 20, .18) 60.2% 60.5%, transparent 61%),
-  linear-gradient(var(--or), var(--or)) 50% 50%/1px 100% no-repeat, linear-gradient(var(--or), var(--or)) 50% 50%/100% 1px no-repeat;
-  mask: radial-gradient(circle, #000 0 62%, transparent 63%); -webkit-mask: radial-gradient(circle, #000 0 62%, transparent 63%); opacity: .35; }
-.phero-grid::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(232, 93, 47, .45), transparent 20%); animation: spin 5s linear infinite; }
-@media (max-width: 860px) { .phero-grid { width: 60vw; right: -10vw; top: 90px; } }
 .prod-hero h1 { font-family: var(--display); text-transform: uppercase; font-weight: 700; letter-spacing: 0; line-height: .88; font-size: clamp(64px, 8vw, 128px); }
 .prob-head { padding-top: var(--sec); }
 .prob-head .h2 { font-size: clamp(64px, 11vw, 176px); line-height: .86; }
