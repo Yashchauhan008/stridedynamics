@@ -21,7 +21,7 @@ export const MEDIA = {
   flightDemo: null as string | null,
   poster: "/images/ground.jpg",
   /** Faded photo behind the closing band + footer (Karta style). TODO: swap for a real field-test photo. */
-  ctaImage: "/images/ground.jpg",
+  ctaImage: "/images/launch-bw.jpg",
 };
 
 export const AIRFRAMES = ["Quadcopter", "Hexacopter", "Octocopter", "Fixed-wing", "Hybrid VTOL", "FPV", "ArduPilot", "PX4", "MAVLink", "NMEA"];

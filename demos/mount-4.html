@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stride VPS · Mounting · Demo 4 (original site line-art)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Sora:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* site tokens (app/globals.css + app/motion.css) */
+  :root {
+    --font-sans: "Poppins"; --font-display: "Barlow Condensed"; --font-mono: "Sora";
+    --paper: #f4f2ee; --ink: #0b0f14; --mut: #5e6672; --line: rgba(11, 15, 20, 0.12);
+    --or: #e85d2f; --or-ink: #b8431d; --lime: #c9f26b;
+    --pad: clamp(16px, 5vw, 72px); --max: 1280px; --sec: clamp(80px, 11vw, 150px);
+    --mono: var(--font-mono), ui-monospace, monospace;
+    --display: var(--font-display), var(--font-sans), sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans), system-ui, sans-serif; }
+  .wrap { width: 100%; max-width: calc(var(--max) + var(--pad) * 2); margin: 0 auto; padding: 0 var(--pad); }
+  .h3 { font-family: var(--display); text-transform: uppercase; font-size: clamp(32px, 3.6vw, 52px); line-height: .95; font-weight: 700; }
+  .pin { position: relative; }
+  .pin-in { --q: var(--p, 1); }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes prop { to { stroke-dashoffset: -74; } }
+  .spacer { height: 60vh; display: grid; place-items: center; font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mut); }
+
+/* ---------- module scene: Sightec line-art + Delian cone ---------- */
+.ms { height: 320vh; }
+.ms .pin-in { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.ms-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.ms-copy .h3 { margin: 18px 0 28px; font-size: clamp(40px, 4.6vw, 72px); }
+.ms-steps { list-style: none; border-top: 1px solid var(--line); }
+.ms-steps li {
+  --a: clamp(.22, calc((var(--q) - .38 - var(--i) * .13) * 9), 1);
+  display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); opacity: var(--a);
+}
+.ms-steps .n { font-family: var(--mono); font-size: 12px; color: var(--or-ink); padding-top: 3px; }
+.ms-steps b { font-family: var(--display); text-transform: uppercase; font-size: 24px; font-weight: 700; letter-spacing: .01em; }
+.ms-steps p { color: var(--mut); font-size: 15px; line-height: 1.55; }
+.ms-art { position: relative; }
+.ms-art svg { width: 100%; height: auto; overflow: visible; }
+.ms-tag { position: absolute; right: 0; top: 0; font-size: 11px; letter-spacing: .16em; color: var(--or-ink); }
+.ms-ground path { stroke: rgba(11, 15, 20, .12); fill: none; }
+.ms-drone path, .ms-drone ellipse, .ms-drone rect { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.ms-drone .fill, .ms-drone .fill * { fill: var(--paper); }
+.ms-drone .fine { stroke-width: 1; opacity: .7; }
+.ms-drone .far { opacity: .45; }
+.ms-rotor .disc { fill: rgba(11, 15, 20, .04) !important; stroke: none !important; }
+.ms-rotor .prop ellipse { stroke-width: 1.2; stroke-dasharray: 60 14; animation: prop .35s linear infinite; }
+.ms-mod { --m: clamp(0, calc((var(--q) - .05) * 4), 1); transform: translateY(calc((1 - var(--m)) * 170px)); opacity: clamp(0, calc(var(--m) * 2.5), 1); }
+.ms-mod path, .ms-mod rect, .ms-mod ellipse { stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.ms-mod .housing { fill: url(#alu); }
+.ms-mod .hl { stroke: #fff; stroke-width: 1.2; opacity: .8; }
+.ms-mod .ear { fill: #2b2f35; }
+.ms-mod .hole { fill: var(--paper); }
+.ms-mod .vent { stroke: #2b2f35; stroke-width: 1.6; }
+.ms-mod .logo path { fill: #2b2f35; stroke: none; }
+.ms-mod .logo text { font-family: var(--font-body, sans-serif); font-size: 8px; font-weight: 600; fill: #2b2f35; }
+.ms-mod .base { fill: #2b2f35; }
+.ms-mod .seam { stroke: #50565e; stroke-width: 1; }
+.ms-mod .under { fill: #1b1e22; }
+.ms-mod .lens { fill: #0b0d10; stroke: #9aa0a8; stroke-width: 1.2; }
+.ms-mod .lens-r { fill: #dfe3e8; stroke: none; }
+.ms-mod .port { fill: #0b0d10; stroke: #6c727a; stroke-width: 1; }
+.ms-br { --b: clamp(0, calc((var(--q) - .3) * 8), 1); opacity: var(--b); }
+.ms-br path { fill: none; stroke: var(--or); stroke-width: 2.2; }
+.ms-cone { --c: clamp(0, calc((var(--q) - .34) * 4), 1); opacity: var(--c); transform-origin: 500px 352px; transform: scaleY(var(--c)); }
+.ms-cone .foot { fill: none; stroke: var(--or); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.ms-cone .feat rect { fill: none; stroke: var(--or); stroke-width: 1.4; animation: blink 1.6s ease-in-out infinite; }
+.ms-call { --k: clamp(0, calc((var(--q) - .5 - var(--i) * .07) * 10), 1); opacity: var(--k); }
+.ms-call circle { fill: var(--or); }
+.ms-call path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 400; stroke-dashoffset: calc((1 - var(--k)) * 400); }
+.ms-call text { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; fill: var(--ink); }
+@media (max-width: 900px) {
+  .ms { height: auto; }
+  .ms .pin-in { position: static; height: auto; padding: 32px 0 var(--sec); --q: 1; }
+  .ms-grid { grid-template-columns: 1fr; }
+  .ms-art { order: -1; }
+}
+
+
+  .review .spacer { display: none; } .review .ms { height: auto; } .review .ms .pin-in { position: static; }
+</style>
+</head>
+<body>
+<div class="spacer">Scroll ↓ · original "One box" scene from the site</div>
+<section class="ms pin" data-p="pin" aria-labelledby="ms-h"><div class="pin-in"><div class="wrap ms-grid"><div class="ms-copy"><h3 id="ms-h" class="h3">One box. Bolt it under. Fly.</h3><ol class="ms-steps"><li style="--i:0"><span class="n">01</span><div><b>All-in-one</b><p>Cameras, edge computer, precision IMU and barometer in one module.</p></div></li><li style="--i:1"><span class="n">02</span><div><b>Plug and play</b><p>Wire it to the flight controller, set a few params, fly.</p></div></li><li style="--i:2"><span class="n">03</span><div><b>On board</b><p>Every calculation runs on the module. Nothing to jam.</p></div></li><li style="--i:3"><span class="n">04</span><div><b>Backs up GNSS</b><p>Takes over the moment satellites go quiet or lie.</p></div></li></ol></div><div class="ms-art"><svg viewBox="0 0 1000 700" role="img" aria-label="Line drawing: the Stride VPS module mounts under a drone and its downward cameras look at the ground"><defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e85d2f" stop-opacity=".35"></stop><stop offset="1" stop-color="#e85d2f" stop-opacity=".04"></stop></linearGradient><linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef0"></stop><stop offset="1" stop-color="#b4b9bf"></stop></linearGradient></defs><g class="ms-ground"><path d="M0 470H1000"></path><path d="M0 500H1000"></path><path d="M0 540H1000"></path><path d="M0 590H1000"></path><path d="M0 650H1000"></path><path d="M296 460L-400 700"></path><path d="M330 460L-250 700"></path><path d="M364 460L-100 700"></path><path d="M398 460L50 700"></path><path d="M432 460L200 700"></path><path d="M466 460L350 700"></path><path d="M500 460L500 700"></path><path d="M534 460L650 700"></path><path d="M568 460L800 700"></path><path d="M602 460L950 700"></path><path d="M636 460L1100 700"></path><path d="M670 460L1250 700"></path><path d="M704 460L1400 700"></path></g><g class="ms-cone"><path d="M462 352L250 640A250 34 0 0 0 750 640L538 352Z" fill="url(#cone)"></path><ellipse cx="500" cy="640" rx="250" ry="34" class="foot"></ellipse><g class="feat"><rect x="377" y="629" width="6" height="6" style="animation-delay:0s"></rect><rect x="427" y="649" width="6" height="6" style="animation-delay:0.25s"></rect><rect x="517" y="625" width="6" height="6" style="animation-delay:0.5s"></rect><rect x="597" y="645" width="6" height="6" style="animation-delay:0.75s"></rect><rect x="652" y="631" width="6" height="6" style="animation-delay:1s"></rect><rect x="467" y="615" width="6" height="6" style="animation-delay:1.25s"></rect><rect x="557" y="657" width="6" height="6" style="animation-delay:1.5s"></rect></g></g><g class="ms-drone"><g class="far"><path d="M408 250L268 226M408 258L268 234"></path><path d="M592 250L732 226M592 258L732 234"></path></g><g class="ms-rotor far" transform="translate(262 226) scale(0.78)"><ellipse class="disc" cx="0" cy="-34" rx="118" ry="9"></ellipse><g class="prop"><ellipse cx="0" cy="-34" rx="118" ry="9"></ellipse></g><path class="fill" d="M-20 4h40v8h-40z"></path><path class="fill" d="M-16 -26h32v30h-32z"></path><ellipse class="fill" cx="0" cy="-26" rx="16" ry="4"></ellipse><path d="M-16 -16h32M-16 -8h32" class="fine"></path><path d="M0 -30v-6"></path><ellipse class="fill" cx="0" cy="-36" rx="7" ry="2.4"></ellipse></g><g class="ms-rotor far" transform="translate(738 226) scale(0.78)"><ellipse class="disc" cx="0" cy="-34" rx="118" ry="9"></ellipse><g class="prop"><ellipse cx="0" cy="-34" rx="118" ry="9"></ellipse></g><path class="fill" d="M-20 4h40v8h-40z"></path><path class="fill" d="M-16 -26h32v30h-32z"></path><ellipse class="fill" cx="0" cy="-26" rx="16" ry="4"></ellipse><path d="M-16 -16h32M-16 -8h32" class="fine"></path><path d="M0 -30v-6"></path><ellipse class="fill" cx="0" cy="-36" rx="7" ry="2.4"></ellipse></g><path d="M392 244L150 222M392 256L150 236"></path><path d="M608 244L850 222M608 256L850 236"></path><g class="ms-rotor " transform="translate(150 222) scale(1)"><ellipse class="disc" cx="0" cy="-34" rx="118" ry="9"></ellipse><g class="prop"><ellipse cx="0" cy="-34" rx="118" ry="9"></ellipse></g><path class="fill" d="M-20 4h40v8h-40z"></path><path class="fill" d="M-16 -26h32v30h-32z"></path><ellipse class="fill" cx="0" cy="-26" rx="16" ry="4"></ellipse><path d="M-16 -16h32M-16 -8h32" class="fine"></path><path d="M0 -30v-6"></path><ellipse class="fill" cx="0" cy="-36" rx="7" ry="2.4"></ellipse></g><g class="ms-rotor " transform="translate(850 222) scale(1)"><ellipse class="disc" cx="0" cy="-34" rx="118" ry="9"></ellipse><g class="prop"><ellipse cx="0" cy="-34" rx="118" ry="9"></ellipse></g><path class="fill" d="M-20 4h40v8h-40z"></path><path class="fill" d="M-16 -26h32v30h-32z"></path><ellipse class="fill" cx="0" cy="-26" rx="16" ry="4"></ellipse><path d="M-16 -16h32M-16 -8h32" class="fine"></path><path d="M0 -30v-6"></path><ellipse class="fill" cx="0" cy="-36" rx="7" ry="2.4"></ellipse></g><path d="M432 272L392 404M446 272L406 404M568 272L608 404M554 272L594 404"></path><path class="fill" d="M336 404h126a7 7 0 0 1 0 14H336a7 7 0 0 1 0-14zM538 404h126a7 7 0 0 1 0 14H538a7 7 0 0 1 0-14z"></path><path class="fill" d="M376 232h248l-10 10H386z"></path><path class="fill" d="M386 242h228v6H386z"></path><path d="M398 248v18M432 248v18M568 248v18M602 248v18"></path><path class="fill" d="M380 266h240v8H380z"></path><path class="fine" d="M412 270h10M578 270h10M494 270h12"></path><rect class="fill" x="426" y="198" width="148" height="34" rx="4"></rect><path class="fine" d="M426 210h148M470 198v34M530 198v34"></path><path d="M500 198v-40"></path><ellipse class="fill" cx="500" cy="154" rx="20" ry="6"></ellipse><path class="fill" d="M480 154v-8a20 6 0 0 1 40 0v8"></path><ellipse class="fill" cx="500" cy="146" rx="20" ry="6"></ellipse></g><g class="ms-mod"><path class="ear" d="M398 278h22v8h-22zM580 278h22v8h-22z"></path><circle class="hole" cx="404" cy="282" r="1.8"></circle><circle class="hole" cx="596" cy="282" r="1.8"></circle><path class="housing" d="M418 322V290q0-6 6-6h118l18 16h22v22z"></path><path class="hl" d="M424 288h116"></path><path class="vent" d="M440 300v12M445 300v12M450 300v12M455 300v12M460 300v12M465 300v12M470 300v12M475 300v12M480 300v12M485 300v12"></path><g class="logo"><path d="M556 306l7-4v3l-7 4zM556 312l7-4v3l-7 4z"></path><text x="566" y="312">Stride</text></g><path class="base" d="M410 320h180v18q0 4-4 4H414q-4 0-4-4z"></path><path class="seam" d="M410 324h180"></path><path class="under" d="M414 342h172l-10 12H424z"></path><g><ellipse class="lens" cx="449.24" cy="348" rx="7" ry="2.6"></ellipse><ellipse class="lens-r" cx="449.24" cy="348" rx="3.4" ry="1.2"></ellipse></g><g><ellipse class="lens" cx="500" cy="348" rx="7" ry="2.6"></ellipse><ellipse class="lens-r" cx="500" cy="348" rx="3.4" ry="1.2"></ellipse></g><g><ellipse class="lens" cx="562.04" cy="348" rx="7" ry="2.6"></ellipse><ellipse class="lens-r" cx="562.04" cy="348" rx="3.4" ry="1.2"></ellipse></g><rect class="port" x="529" y="345.5" width="16" height="5" rx="2.5"></rect></g><g class="ms-br"><path d="M398 270v-12h12M602 270v-12h-12M398 362v12h12M602 362v12h-12"></path></g><g class="ms-call" style="--i:0"><circle cx="446" cy="347" r="3"></circle><path d="M446 347L240 470H150"></path><text x="236" y="462" text-anchor="end">CAMERAS ×3</text></g><g class="ms-call" style="--i:1"><circle cx="520" cy="300" r="3"></circle><path d="M520 300L760 410H850"></path><text x="764" y="402" text-anchor="start">EDGE COMPUTE</text></g><g class="ms-call" style="--i:2"><circle cx="560" cy="326" r="3"></circle><path d="M560 326L760 470H850"></path><text x="764" y="462" text-anchor="start">IMU</text></g><g class="ms-call" style="--i:3"><circle cx="456" cy="300" r="3"></circle><path d="M456 300L240 410H150"></path><text x="236" y="402" text-anchor="end">BAROMETER</text></g></svg></div></div></div></section>
+<div class="spacer">End of scene</div>
+<script>
+  // Same driver as components/motion/Motion.tsx: data-p="pin" → --p = progress through the tall section
+  const els = [...document.querySelectorAll('[data-p="pin"]')];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const qp = parseFloat(new URLSearchParams(location.search).get("p"));   // ?p=0.6 pins the scene (for review)
+  function tick() {
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      const p = !isNaN(qp) ? qp : reduce ? 1 : clamp(-r.top / Math.max(1, r.height - innerHeight));
+      el.style.setProperty("--p", p.toFixed(4));
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  if (!isNaN(qp)) document.body.classList.add("review");
+</script>
+</body>
+</html>

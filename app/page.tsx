@@ -183,7 +183,7 @@ export default function Home() {
       </section>
 
       {/* 9 · TALK TO US — Centurion scale, one button */}
-      <Cta title={["Bring your drone.", <em key="e">We&apos;ll switch off the GNSS.</em>]} text="Tell us your airframe and autopilot. An engineer, not a salesperson, replies within 24 hours." />
+      <Cta title={["Want the deep dive?", <em key="e">Ask the people who built it.</em>]} text="Our engineers will walk you through the flight logs, on a call or in person in Rajkot." />
     </>
   );
 }
