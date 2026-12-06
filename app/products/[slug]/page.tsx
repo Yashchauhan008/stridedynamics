@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <Faq items={p.faq} />
           </Reveal>
         </div>
-        <div className="wrap" style={{ marginTop: "clamp(64px, 8vw, 100px)" }}>
+        <div className="wrap" style={{ marginTop: "clamp(calc(64px * var(--z)), 8vw, calc(100px * var(--z)))" }}>
           <div className="cols2">
             {others.map((o) => (
               <Link key={o.slug} href={`/products/${o.slug}`} className="card"><p className="k"><Status s={o.status} /></p><h3 style={{ marginBottom: 0 }}>{o.name} →</h3></Link>

@@ -15,7 +15,7 @@ export default function Contact() {
     <>
       <JsonLd path="/contact" name="Contact" description={DESC} type="ContactPage" />
       <section className="phero">
-        <div className="wrap cols2 contact-grid" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
+        <div className="wrap cols2 contact-grid" style={{ gap: "clamp(calc(40px * var(--z)), 6vw, calc(80px * var(--z)))", alignItems: "start" }}>
           <div>
             <h1 className="h1">Talk to<br /><em>engineering.</em></h1>
             <p className="lead" style={{ marginTop: 26 }}>Not a sales inbox. Your message goes to the engineer who&apos;ll do the work.</p>
@@ -29,7 +29,7 @@ export default function Contact() {
       <section className="sec alt">
         <div className="wrap split" style={{ gridTemplateColumns: "1fr 1.5fr", alignItems: "stretch" }}>
           <div>
-            <h2 className="h2" style={{ marginTop: 22, fontSize: "clamp(36px, 4.4vw, 56px)" }}>Rajkot, Gujarat.</h2>
+            <h2 className="h2" style={{ marginTop: 22, fontSize: "clamp(calc(36px * var(--z)), 4.4vw, calc(56px * var(--z)))" }}>Rajkot, Gujarat.</h2>
             <p style={{ color: "var(--mut)", fontSize: 17, marginTop: 22 }}>{SITE.legalName}<br />SUSEC, Rajkot<br />Gujarat, India</p>
             <p className="mono" style={{ color: "var(--or-ink)", fontSize: 12, letterSpacing: ".12em", marginTop: 20 }}>22.3039° N · 70.8022° E</p>
             <p style={{ marginTop: 20 }}><a className="tlink" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
