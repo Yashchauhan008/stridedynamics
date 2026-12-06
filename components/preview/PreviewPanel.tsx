@@ -6,7 +6,8 @@ import { HEROES, MOUNTS, usePrefs, setPrefs, scrollPageBy } from "@/components/p
 /**
  * Client-review panel: pick one of the hero versions and one of the mount versions; the
  * landing page swaps those sections in place and scrolls to them. The choice is kept in
- * localStorage and in the URL (?hero=…&mount=…&theme=…) so a link reproduces it.
+ * localStorage and in the URL (?preview&hero=…&mount=…&theme=…) so a link reproduces it.
+ * Only shown in preview mode: open the site once with ?preview (turn off with ?preview=off).
  */
 export default function PreviewPanel() {
   const prefs = usePrefs();
@@ -27,6 +28,8 @@ export default function PreviewPanel() {
     const el = document.getElementById("mount");
     if (el) requestAnimationFrame(() => scrollPageBy(el.getBoundingClientRect().top));
   };
+
+  if (!prefs.on) return null;
 
   const heroName = HEROES.find((h) => h.k === prefs.hero)?.label;
   const mountName = MOUNTS.find((m) => m.k === prefs.mount)?.label;

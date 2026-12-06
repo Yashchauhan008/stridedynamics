@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .gstack/
+
+# raw source photos (originals; the site uses resized copies in public/images)
+/public/Content/
