@@ -342,7 +342,7 @@ function tick(now) {
   for (const s of spinners) s.rotation.y += dt * (reduce ? 2 : 34);
 
   // camera: three-quarter view from the front, slow drift + mouse
-  const th = 0.75 + Math.sin(t * 0.08) * 0.25 + pmx * 0.35, ph = 0.24 + Math.sin(t * 0.06) * 0.05 - pmy * 0.12, dist = small ? 18 : 10.2;
+  const th = 0.75 + Math.sin(t * 0.08) * 0.25 + pmx * 0.35, ph = 0.24 + Math.sin(t * 0.06) * 0.05 - pmy * 0.12, dist = small ? 18 : 8.4 * Math.max(1, 1.78 / (W / H)); // closer on wide screens, backs off on narrower ones so it never clips
   camera.position.set(dist * Math.cos(ph) * Math.sin(th), -0.3 + dist * Math.sin(ph), dist * Math.cos(ph) * Math.cos(th));
   camera.lookAt(0, -0.85, 0);
 
