@@ -42,10 +42,12 @@ export default function Motion() {
     if (reduce) return;
     const lenis = new Lenis({ duration: 1.15, anchors: { offset: -80 }, autoRaf: true });
     lenisRef.current = lenis;
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis; // used by the preview panel (components/preview)
     document.documentElement.classList.add("has-lenis");
     return () => {
       lenis.destroy();
       lenisRef.current = null;
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       document.documentElement.classList.remove("has-lenis");
     };
   }, []);
