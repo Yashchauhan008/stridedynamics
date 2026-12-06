@@ -98,7 +98,8 @@ export default function Motion() {
       document.querySelectorAll<HTMLElement>(".reveal, .sh, [data-in]").forEach((el) => {
         if (seen.has(el) || el.classList.contains("in")) return;
         seen.add(el);
-        if (reduce) el.classList.add("in");
+        // the hero is the first screen: reveal it on load (html.wait holds it during the intro), not on scroll
+        if (reduce || el.closest(".hero")) el.classList.add("in");
         else io.observe(el);
       });
       pEls = Array.from(document.querySelectorAll<HTMLElement>("[data-p]"));
