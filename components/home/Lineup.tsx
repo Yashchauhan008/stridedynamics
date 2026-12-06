@@ -44,7 +44,7 @@ export default function Lineup({ products }: { products: Product[] }) {
           {products.map((p, k) => (
             <article key={p.slug} className={`lu-item ${k === i ? "on" : ""} ${k < i ? "past" : ""} ${p.dark ? "dark" : ""}`}>
               <h3 className="lu-name" aria-label={p.name}>
-                {p.name.replace("VPS ", "").split("").map((c, j) => <span key={j} style={{ transitionDelay: `${j * 35}ms` }}>{c}</span>)}
+                {p.name.split("").map((c, j) => <span key={j} style={{ transitionDelay: `${j * 35}ms` }}>{c === " " ? "\u00a0" : c}</span>)}
               </h3>
               <div className="wrap lu-grid">
                 <div className="lu-l">

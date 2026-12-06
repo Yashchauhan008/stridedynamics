@@ -266,7 +266,7 @@ html.js .term span { opacity: 0; }
 .lu-stage { position: relative; flex: 1; }
 .lu-item { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; visibility: hidden; }
 .lu-item.on { pointer-events: auto; visibility: visible; }
-.lu-name { text-align: center; font-weight: 700; font-size: clamp(calc(90px * var(--z)), 17vw, calc(270px * var(--z))); line-height: .82; color: var(--or); margin-top: calc(6px * var(--z)); white-space: nowrap; overflow: hidden; }
+.lu-name { text-align: center; font-weight: 700; font-size: clamp(calc(56px * var(--z)), 11.6vw, calc(190px * var(--z))); line-height: .82; color: var(--or); margin-top: calc(6px * var(--z)); white-space: nowrap; overflow: hidden; }
 .lu-name span { display: inline-block; transform: translateY(105%); transition: transform .8s var(--ease); }
 .lu-item.on .lu-name span { transform: none; }
 .lu-item.past .lu-name span { transform: translateY(-105%); }
