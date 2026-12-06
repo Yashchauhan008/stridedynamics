@@ -4,7 +4,7 @@ import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
 import SplitHead from "@/components/motion/SplitHead";
 import Count from "@/components/motion/Count";
-import HeroFeed from "@/components/home/HeroFeed";
+import Hero3D from "@/components/home/Hero3D";
 import ThreatScene from "@/components/home/ThreatScene";
 import ModuleScene from "@/components/home/ModuleScene";
 import { HeroSlot, MountSlot } from "@/components/preview/Slots";
@@ -56,12 +56,13 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
-      {/* 1 · HOOK — light theme: full-screen live camera feed (GNSS ok → jammed → VPS lock), fading to paper behind the headline. */}
+      {/* 1 · HOOK — light theme: studio-rendered VTOL with the VPS module scanning the ground, fading to paper behind the headline. */}
       <HeroSlot>
       <section className="hero">
-        <HeroFeed video={MEDIA.heroVideo} poster={MEDIA.poster} />
+        <Hero3D />
         <div className="wrap hero-grid">
         <div className="hero-copy">
+          <p className="hero-kick mono">Visual positioning for drones</p>
           <SplitHead as="h1" className="h1 hero-h" lines={["Lose GNSS.", <em key="e">Not the mission.</em>]} delay={150} />
           <p className="lead reveal" style={{ transitionDelay: "450ms" }}>Stride VPS gives drones their position from cameras, not satellites. Jammed, spoofed or no signal, they keep navigating.</p>
           <div className="btns reveal" style={{ transitionDelay: "600ms" }}>

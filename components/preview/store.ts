@@ -4,11 +4,10 @@ import { useSyncExternalStore } from "react";
 
 /** Client-review preview options: which hero and which mount section the landing page shows. */
 export const HEROES = [
-  { k: "site", label: "Current", sub: "Live site hero" },
   { k: "hero-dark", label: "A · Dark", sub: "Dark, camera feed" },
   { k: "hero-hud", label: "B · HUD", sub: "Jam → vision lock story" },
   { k: "hero-mission", label: "C · Mission", sub: "Map, GNSS vs VPS" },
-  { k: "hero-3d", label: "D · 3D", sub: "3D aircraft scanning" },
+  { k: "site", label: "D · 3D", sub: "Live site version" },
 ] as const;
 
 export const MOUNTS = [

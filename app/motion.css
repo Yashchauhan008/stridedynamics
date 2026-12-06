@@ -852,3 +852,24 @@ html.pv-hero-demo .topbar:not(.scrolled):not(.open) { opacity: 0; pointer-events
 .pv-seg button[aria-pressed="true"] { background: #fff; color: #0b0f14; }
 .pv-note { margin-top: 14px; font-size: 10.5px; color: rgba(255, 255, 255, .4); }
 @media (max-width: 560px) { .pv-fab small { display: none; } }
+
+/* =========================================================
+   HERO — 3D (components/home/Hero3D): canvas fills the hero, paper veil behind the copy
+   ========================================================= */
+.h3d { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.h3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s; }
+.h3d canvas.on { opacity: 1; }
+.h3d-veil { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 82%, transparent) 26%, transparent 50%),
+  linear-gradient(0deg, var(--paper) 0%, transparent 18%); }
+.h3d-hud { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s; white-space: nowrap; padding: 8px 12px; border-left: 2px solid var(--or); background: rgba(255, 255, 255, .7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 10.5px; line-height: 1.7; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.h3d-hud b { display: block; font-weight: 600; }
+.h3d-hud span { color: var(--mut); }
+.h3d-hud em { font-style: normal; color: var(--or); }
+.hero .hero-grid, .hero .hero-meta { position: relative; z-index: 2; }
+.hero-kick { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--mut); }
+.hero-kick::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 4px rgba(232, 93, 47, .2); }
+@media (max-width: 900px) {
+  .h3d-veil { background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 90%, transparent) 38%, transparent 58%), linear-gradient(0deg, var(--paper) 0%, transparent 14%); }
+  .h3d-hud { display: none; }
+}
