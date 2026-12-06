@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Sora, Barlow_Condensed } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import Loader from "@/components/motion/Loader";
 import Motion from "@/components/motion/Motion";
 import Script from "next/script";
 import "lenis/dist/lenis.css";
@@ -88,7 +89,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${display.variable}`}>
       <body>
-        <Script id="js-flag" strategy="beforeInteractive">{"document.documentElement.classList.add('js')"}</Script>
+        <Script id="js-flag" strategy="beforeInteractive">{"var h=document.documentElement;h.classList.add('js');try{if(!sessionStorage.getItem('stride-intro')){h.classList.add('wait');setTimeout(function(){h.classList.remove('wait')},9000)}}catch(e){}"}</Script>
+        <Loader />
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>

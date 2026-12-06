@@ -62,7 +62,7 @@ export default function Home() {
         <Hero3D />
         <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hero-kick mono">Visual positioning for drones</p>
+          <p className="hero-kick mono reveal">Visual positioning for drones</p>
           <SplitHead as="h1" className="h1 hero-h" lines={["Lose GNSS.", <em key="e">Not the mission.</em>]} delay={150} />
           <p className="lead reveal" style={{ transitionDelay: "450ms" }}>Stride VPS gives drones their position from cameras, not satellites. Jammed, spoofed or no signal, they keep navigating.</p>
           <div className="btns reveal" style={{ transitionDelay: "600ms" }}>
@@ -71,7 +71,7 @@ export default function Home() {
           </div>
         </div>
         </div>
-        <div className="hero-meta wrap mono"><span>Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
+        <div className="hero-meta wrap mono reveal" style={{ transitionDelay: "750ms" }}><span>Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
       </section>
       </HeroSlot>
 

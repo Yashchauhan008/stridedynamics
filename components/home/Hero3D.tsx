@@ -19,7 +19,7 @@ export default function Hero3D() {
     import("@/components/home/hero3d/engine").then(({ createHeroScene }) => {
       const host = wrap.current?.parentElement;
       if (cancelled || !host || !canvas.current || !hud.current || !tracks.current) return;
-      scene = createHeroScene({ canvas: canvas.current, host, hud: hud.current, tracks: tracks.current, onReady: () => setReady(true) });
+      scene = createHeroScene({ canvas: canvas.current, host, hud: hud.current, tracks: tracks.current, onReady: () => { setReady(true); (window as unknown as { __heroReady?: boolean }).__heroReady = true; dispatchEvent(new Event("stride:hero-ready")); } });
     });
     return () => { cancelled = true; scene?.dispose(); };
   }, []);
