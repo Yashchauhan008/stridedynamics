@@ -13,7 +13,7 @@ export const SITE = {
   email: "info@stridedynamics.com",
   linkedin: "https://www.linkedin.com/company/stride-dynamics/",
   city: "Rajkot, Gujarat, India",
-  ogImage: "/og.png",
+  ogImage: "/og-light.png",
 };
 
 export const NAV = [
