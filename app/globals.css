@@ -561,3 +561,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .legal a { color: var(--or-ink); border-bottom: 1px solid currentColor; }
 .lineup-item { display: flex; }
 .lineup-item > .pc { flex: 1; }
+.gallery .gph.still { margin: 0; cursor: default; }
+@media (max-width: 760px) { .gallery .gph.still:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; } }

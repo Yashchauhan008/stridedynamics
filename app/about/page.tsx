@@ -54,8 +54,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* 2 · Founders */}
+      {/* 2 · Key developments (DG-CD deck, slide "05 Key Developments") */}
       <section className="sec alt">
+        <div className="wrap">
+          <Head title={[<>Full-stack.</>, <><em>All in-house.</em></>]} note="Mechanical, electrical and software are all developed by our team. Each layer is our own IP, which means full control over the product and how fast it improves." />
+          <GroundUp />
+        </div>
+      </section>
+
+      {/* 3 · Founders */}
+      <section className="sec white">
         <div className="wrap">
           <Head title={[<>Two aerospace engineers.</>, <>One stubborn problem.</>]} note="Both from IIT Kanpur Aerospace. Both spent years in UAVs and robotics before starting Stride." />
           <div style={{ display: "grid", gap: 24 }}>
@@ -71,14 +79,6 @@ export default function About() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 3 · Key developments (DG-CD deck, slide "05 Key Developments") */}
-      <section className="sec white">
-        <div className="wrap">
-          <Head title={[<>Full-stack.</>, <><em>All in-house.</em></>]} note="Mechanical, electrical and software are all developed by our team. Each layer is our own IP, which means full control over the product and how fast it improves." />
-          <GroundUp />
         </div>
       </section>
 

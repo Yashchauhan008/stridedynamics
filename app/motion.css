@@ -802,3 +802,18 @@ pre.term, pre.term span { font-family: ui-monospace, "SF Mono", Menlo, Consolas,
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(.page-out), ::view-transition-new(.page-in) { animation: none; }
 }
+
+/* =========================================================
+   CONTACT — bigger form
+   ========================================================= */
+.contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.contact-grid .form { padding: clamp(30px, 4.4vw, 60px); }
+.contact-grid .form h3 { font-size: clamp(30px, 3.4vw, 44px); }
+.contact-grid .form > p { font-size: 17px; margin-bottom: 34px; }
+.contact-grid .fields { gap: 24px; }
+.contact-grid .fld label { font-size: 12px; margin-bottom: 10px; }
+.contact-grid .fld input, .contact-grid .fld select, .contact-grid .fld textarea { min-height: 62px; padding: 16px 20px; font-size: 17px; }
+.contact-grid .fld textarea { min-height: 180px; }
+.contact-grid .form .btn { min-height: 64px; font-size: 14px; margin-top: 32px; }
+.contact-grid .h1 { font-size: clamp(52px, 6.2vw, 116px); }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } .contact-grid .h1 { font-size: clamp(52px, 14vw, 96px); } }

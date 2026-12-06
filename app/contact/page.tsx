@@ -15,7 +15,7 @@ export default function Contact() {
     <>
       <JsonLd path="/contact" name="Contact" description={DESC} type="ContactPage" />
       <section className="phero">
-        <div className="wrap cols2" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
+        <div className="wrap cols2 contact-grid" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
           <div>
             <h1 className="h1">Talk to<br /><em>engineering.</em></h1>
             <p className="lead" style={{ marginTop: 26 }}>Not a sales inbox. Your message goes to the engineer who&apos;ll do the work.</p>

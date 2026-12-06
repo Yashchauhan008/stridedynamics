@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
 import Reveal from "@/components/Reveal";
@@ -14,6 +15,12 @@ const WHY = [
   { h: "It flies.", p: "What you build goes on a drone and into the field. You'll see it work, or fail, with your own eyes." },
   { h: "Whole stack.", p: "Hardware, embedded, software and flight test, all in one building. You won't be a ticket in a queue." },
   { h: "Made in India.", p: "Defence-grade navigation, built here. Work that matters for the country, not just a roadmap." },
+];
+
+const SHOTS = [
+  { src: "/images/team/p8.jpg", label: "Bench: module assembly", pos: "55% 50%" },
+  { src: "/images/team/p6.jpg", label: "The team in the field", pos: "50% 40%" },
+  { src: "/images/team/p7.jpg", label: "Field: hand-launch test", pos: "35% 50%" },
 ];
 
 export default function Careers() {
@@ -56,7 +63,12 @@ export default function Careers() {
         <div className="wrap">
           <Head title={[<>Bench in the morning.</>, <>Field by evening.</>]} />
           <Reveal className="gallery">
-            <div className="ph">Team photo</div><div className="ph">Team photo</div><div className="ph">Field test photo</div>
+            {SHOTS.map((p) => (
+              <figure className="gph still" key={p.src}>
+                <Image src={p.src} alt={p.label} fill sizes="(max-width: 760px) 50vw, 33vw" style={{ objectFit: "cover", objectPosition: p.pos }} />
+                <span>{p.label}</span>
+              </figure>
+            ))}
           </Reveal>
         </div>
       </section>
