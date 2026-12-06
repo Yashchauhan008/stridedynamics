@@ -7,6 +7,8 @@ import Count from "@/components/motion/Count";
 import HeroFeed from "@/components/home/HeroFeed";
 import ThreatScene from "@/components/home/ThreatScene";
 import ModuleScene from "@/components/home/ModuleScene";
+import { HeroSlot, MountSlot } from "@/components/preview/Slots";
+import PreviewPanel from "@/components/preview/PreviewPanel";
 import Lineup from "@/components/home/Lineup";
 import Replay from "@/components/home/Replay";
 import BuiltFor from "@/components/home/BuiltFor";
@@ -55,6 +57,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
 
       {/* 1 · HOOK — light theme: full-screen live camera feed (GNSS ok → jammed → VPS lock), fading to paper behind the headline. */}
+      <HeroSlot>
       <section className="hero">
         <HeroFeed video={MEDIA.heroVideo} poster={MEDIA.poster} />
         <div className="wrap hero-grid">
@@ -69,6 +72,7 @@ export default function Home() {
         </div>
         <div className="hero-meta wrap mono"><span>Made in India</span><span>ArduPilot · PX4</span><span>Hardware · Embedded · Software</span><span className="scroll">Scroll <b /></span></div>
       </section>
+      </HeroSlot>
 
       {/* 2 · NUMBERS — Kokasa stat grid with count-up, Arkin big condensed marquee */}
       <section className="numbers" aria-label="Stride in numbers">
@@ -128,7 +132,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <ModuleScene />
+      <MountSlot><ModuleScene /></MountSlot>
       <Lineup products={PRODUCTS} />
 
       {/* 5 · PROOF — Delian dashboard: camera, map, telemetry, one playhead. Steps highlight in sync. */}
@@ -183,7 +187,8 @@ export default function Home() {
       </section>
 
       {/* 9 · TALK TO US — Centurion scale, one button */}
-      <Cta title={["Bring your drone.", <em key="e">We&apos;ll switch off the GNSS.</em>]} text="Tell us your airframe and autopilot. An engineer, not a salesperson, replies within 24 hours." />
+      <Cta title={["Want the deep dive?", <em key="e">Ask the people who built it.</em>]} text="Our engineers will walk you through the flight logs, on a call or in person in Rajkot." />
+      <PreviewPanel />
     </>
   );
 }

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
 import Reveal from "@/components/Reveal";
 import { ROLES } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.",
-  alternates: { canonical: "/careers" },
-};
+export const metadata: Metadata = pageMeta("/careers", "Careers", "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.");
+const DESC = "Join Stride Dynamics in Rajkot: computer vision, embedded, hardware and flight test roles building navigation that keeps drones flying without GNSS.";
 
 const WHY = [
   { h: "It flies.", p: "What you build goes on a drone and into the field. You'll see it work, or fail, with your own eyes." },
@@ -17,9 +17,16 @@ const WHY = [
   { h: "Made in India.", p: "Defence-grade navigation, built here. Work that matters for the country, not just a roadmap." },
 ];
 
+const SHOTS = [
+  { src: "/images/team/p8.jpg", label: "Bench: module assembly", pos: "55% 50%" },
+  { src: "/images/team/p6.jpg", label: "The team in the field", pos: "50% 40%" },
+  { src: "/images/team/p7.jpg", label: "Field: hand-launch test", pos: "35% 50%" },
+];
+
 export default function Careers() {
   return (
     <>
+      <JsonLd path="/careers" name="Careers" description={DESC} type="WebPage" />
       <PageHero title={[<>Build what keeps</>, <><em>drones flying.</em></>]} lead="Small team. Real hardware. Work that leaves the bench and flies, on drones that can't afford to get lost." />
 
       <section className="sec">
@@ -56,7 +63,12 @@ export default function Careers() {
         <div className="wrap">
           <Head title={[<>Bench in the morning.</>, <>Field by evening.</>]} />
           <Reveal className="gallery">
-            <div className="ph">Team photo</div><div className="ph">Team photo</div><div className="ph">Field test photo</div>
+            {SHOTS.map((p) => (
+              <figure className="gph still" key={p.src}>
+                <Image src={p.src} alt={p.label} fill sizes="(max-width: 760px) 50vw, 33vw" style={{ objectFit: "cover", objectPosition: p.pos }} />
+                <span>{p.label}</span>
+              </figure>
+            ))}
           </Reveal>
         </div>
       </section>

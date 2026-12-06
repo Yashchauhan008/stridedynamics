@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Talk to engineering",
-  description: "Contact Stride Dynamics. Your message goes to the engineer who'll do the work, with a reply within 24 hours. Rajkot, Gujarat, India.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta("/contact", "Talk to engineering", "Contact Stride Dynamics. Your message goes to the engineer who'll do the work, with a reply within 24 hours. Rajkot, Gujarat, India.");
+const DESC = "Contact Stride Dynamics. Your message goes to the engineer who'll do the work, with a reply within 24 hours. Rajkot, Gujarat, India.";
 
 const ROUTES = [["OEM · integration", "Engineering team"], ["Defence", "Founders, directly"], ["Investors", "Founder & CEO"], ["Careers", "Hiring team"]];
 
 export default function Contact() {
   return (
     <>
+      <JsonLd path="/contact" name="Contact" description={DESC} type="ContactPage" />
       <section className="phero">
-        <div className="wrap cols2" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
+        <div className="wrap cols2 contact-grid" style={{ gap: "clamp(40px, 6vw, 80px)", alignItems: "start" }}>
           <div>
             <h1 className="h1">Talk to<br /><em>engineering.</em></h1>
             <p className="lead" style={{ marginTop: 26 }}>Not a sales inbox. Your message goes to the engineer who&apos;ll do the work.</p>

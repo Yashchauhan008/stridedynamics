@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Head from "@/components/Head";
 import Reveal from "@/components/Reveal";
@@ -8,11 +10,8 @@ import GroundUp from "@/components/home/GroundUp";
 import { FOUNDERS, MILESTONES } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta("/about", "About", "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.");
+const DESC = "Stride Dynamics builds visual positioning systems for drones in Rajkot, Gujarat. Founded by IIT Kanpur aerospace engineers, with mechanical, electrical and software developed in-house.";
 
 const FACTS = [
   ["Company", SITE.legalName],
@@ -25,6 +24,7 @@ const FACTS = [
 export default function About() {
   return (
     <>
+      <JsonLd path="/about" name="About" description={DESC} type="AboutPage" />
       <PageHero title={[<>Made in India.</>, <><em>Proven in the field.</em></>]} lead="Drones were getting cheaper and smarter. Their navigation still hung on a satellite signal anyone could jam. We thought that was the weakest link, so we started fixing it, from the circuit board up." />
 
       {/* 1 · Company */}
@@ -54,8 +54,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* 2 · Founders */}
+      {/* 2 · Key developments (DG-CD deck, slide "05 Key Developments") */}
       <section className="sec alt">
+        <div className="wrap">
+          <Head title={[<>Full-stack.</>, <><em>All in-house.</em></>]} note="Mechanical, electrical and software are all developed by our team. Each layer is our own IP, which means full control over the product and how fast it improves." />
+          <GroundUp />
+        </div>
+      </section>
+
+      {/* 3 · Founders */}
+      <section className="sec white">
         <div className="wrap">
           <Head title={[<>Two aerospace engineers.</>, <>One stubborn problem.</>]} note="Both from IIT Kanpur Aerospace. Both spent years in UAVs and robotics before starting Stride." />
           <div style={{ display: "grid", gap: 24 }}>
@@ -71,14 +79,6 @@ export default function About() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 3 · Key developments (DG-CD deck, slide "05 Key Developments") */}
-      <section className="sec white">
-        <div className="wrap">
-          <Head title={[<>Full-stack.</>, <><em>All in-house.</em></>]} note="Mechanical, electrical and software are all developed by our team. Each layer is our own IP, which means full control over the product and how fast it improves." />
-          <GroundUp />
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
@@ -17,15 +17,37 @@ import Lenis from "lenis";
  */
 export default function Motion() {
   const path = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const popRef = useRef(false);
+  const firstRef = useRef(true);
+
+  // New page → start at the top. Lenis keeps its own scroll position, so Next's scroll-to-top
+  // alone can land the next page mid-way. Back/forward (popstate) and #anchor links are left alone.
+  useEffect(() => {
+    const onPop = () => { popRef.current = true; };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useLayoutEffect(() => {
+    if (firstRef.current) { firstRef.current = false; return; }
+    if (popRef.current) { popRef.current = false; return; }
+    if (window.location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [path]);
 
   // smooth scroll, once
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const lenis = new Lenis({ duration: 1.15, anchors: { offset: -80 }, autoRaf: true });
+    lenisRef.current = lenis;
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis; // used by the preview panel (components/preview)
     document.documentElement.classList.add("has-lenis");
     return () => {
       lenis.destroy();
+      lenisRef.current = null;
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
       document.documentElement.classList.remove("has-lenis");
     };
   }, []);

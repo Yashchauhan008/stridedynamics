@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { SITE } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { SITE, pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How Stride Dynamics handles information you share through this website.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMeta("/privacy", "Privacy policy", "How Stride Dynamics handles information you share through this website.");
+const DESC = "How Stride Dynamics handles information you share through this website.";
 
 // TODO: have this reviewed by counsel before launch.
 export default function Privacy() {
   return (
+    <>
+    <JsonLd path="/privacy" name="Privacy policy" description={DESC} type="WebPage" />
     <section className="phero">
       <div className="wrap legal">
         <h1 className="h2">Privacy policy</h1>
@@ -28,5 +32,6 @@ export default function Privacy() {
         <p>We will update this page if our practices change.</p>
       </div>
     </section>
+    </>
   );
 }
