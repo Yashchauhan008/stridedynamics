@@ -29,6 +29,11 @@
   --mono: var(--font-mono), ui-monospace, monospace;
 }
 @media (min-width: 1025px) { :root { --z: .9; } }
+/* large monitors: grow the whole scale (type, spacing, elements) in steps, and widen the content column
+   faster than the scale so the side margins stay close to what a 13" laptop shows */
+@media (min-width: 1680px) { :root { --z: 1; --max: calc(1300px * var(--z)); } }
+@media (min-width: 1900px) { :root { --z: 1.1; --max: calc(1380px * var(--z)); } }
+@media (min-width: 2300px) { :root { --z: 1.25; --max: calc(1500px * var(--z)); } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(88px * var(--z)); -webkit-text-size-adjust: 100%; }
 body {

@@ -203,10 +203,15 @@ export function createHeroScene({ canvas, host, hud, tracks, onReady }: Opts): H
   const paperC = new THREE.Color(PAPER), orC = new THREE.Color(0xc2440f), col = new THREE.Color(), lens = new THREE.Vector3(), rayBuf = new Float32Array(NR * 6);
 
   /* ---------- layout ---------- */
-  let W = 1, H = 1;
+  // Fw: the width the drone is framed against. The headline sits in a centred, max-width column (.wrap);
+  // past that cap (large monitors) the drone follows the column, not the screen edge, so the two stay aligned.
+  let W = 1, H = 1, Fw = 1;
+  const grid = host.querySelector<HTMLElement>(".hero-grid");
   function resize() {
     W = host.clientWidth; H = host.clientHeight; renderer.setSize(W, H, false); camera.aspect = W / H; rayMat.resolution.set(W, H);
-    if (W > 900) camera.setViewOffset(W, H, -W * 0.2, H * 0.02, W, H); else camera.setViewOffset(W, H, 0, -H * 0.27, W, H);
+    Fw = W;
+    if (grid) { const cs = getComputedStyle(grid), inner = grid.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (inner > 0) Fw = Math.min(W, inner / 0.8); }
+    if (W > 900) camera.setViewOffset(W, H, -Fw * 0.2, H * 0.02, W, H); else camera.setViewOffset(W, H, 0, -H * 0.27, W, H);
     camera.updateProjectionMatrix();
   }
   let mx = 0, my = 0, pmx = 0, pmy = 0;
@@ -228,7 +233,7 @@ export function createHeroScene({ canvas, host, hud, tracks, onReady }: Opts): H
 
     // camera: three-quarter view from the front, slow drift + mouse; backs off on narrower screens so it never clips
     const th = 0.75 + Math.sin(t * 0.08) * 0.25 + pmx * 0.35, ph = 0.24 + Math.sin(t * 0.06) * 0.05 - pmy * 0.12;
-    const dist = small ? 18 * Math.max(1, H / W / 2.16) : 8.4 * Math.max(1, 1.78 / (W / H));
+    const dist = small ? 18 * Math.max(1, H / W / 2.16) : 8.4 * Math.max(1, 1.78 / (Fw / H));
     camera.position.set(dist * Math.cos(ph) * Math.sin(th), -0.3 + dist * Math.sin(ph), dist * Math.cos(ph) * Math.cos(th));
     camera.lookAt(0, -0.85, 0);
 
