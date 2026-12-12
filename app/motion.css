@@ -217,6 +217,44 @@ html.js .term span { opacity: 0; }
 .m3-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .m3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s; }
 .m3-stage canvas.on { opacity: 1; }
+/* airframe flight from the "One box" stage down to #fly-pad (see mount3d/engine.ts). Below the nav, above content. */
+.m3-fly { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; visibility: hidden; }
+.proof .wrap { position: relative; }
+.fly-pad { position: absolute; top: 0; right: var(--pad); width: 36%; height: calc(330px * var(--z)); pointer-events: none; }
+/* the stop: in the pinned lineup, at the left, level with the product name (above its rule). Same spot for every
+   product; the engine trims its right edge to clear the widest name (FLAGSHIP starts further left than MINI). */
+.fly-stop { --fs: clamp(calc(56px * var(--z)), 11.6vw, calc(190px * var(--z))); position: absolute; left: 1.5vw; top: calc(var(--fs) * .04); width: 24vw; height: calc(var(--fs) * .82); pointer-events: none; z-index: 1; }
+@media (max-width: 900px) { .fly-pad, .fly-stop { display: none; } }
+/* the mid-flight pause (FlightPause.tsx): an empty spacer the page "freezes" over, and the callout shown meanwhile */
+.fly-pause { height: 100vh; pointer-events: none; }
+@media (max-width: 900px), (max-height: 640px), (prefers-reduced-motion: reduce) { .fly-pause { height: 0; } .fly-ad { display: none; } }
+.lu, .proof { position: relative; } /* shifted while the pause holds the screen */
+.proof { z-index: 1; }
+/* under the flight canvas (z 40): the page blurs, the airframe doesn't */
+.fly-ad { --v: 0; --p: 0; position: fixed; inset: 0; z-index: 38; pointer-events: none; visibility: hidden; }
+.fly-ad.in, .fly-ad.out { visibility: visible; }
+.fly-ad .veil { position: absolute; inset: 0; /* backdrop blur: set from FlightPause.tsx with the scroll */
+  background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 38%, transparent)); opacity: var(--v); }
+.fly-ad .ad-in { position: absolute; top: calc(118px * var(--z)); right: max(var(--pad), calc((100% - var(--max)) / 2)); width: min(48vw, calc(760px * var(--z))); text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.fly-ad.in .ad-in { pointer-events: auto; }
+.fly-ad .k { display: flex; align-items: center; gap: calc(12px * var(--z)); font-size: calc(12px * var(--z)); letter-spacing: .18em; text-transform: uppercase; color: var(--or-ink); }
+.fly-ad .k i { width: calc(56px * var(--z)); height: 1px; background: var(--or); transform-origin: 100% 50%; transform: scaleX(0); transition: transform .8s var(--ease); }
+.fly-ad .t { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(calc(56px * var(--z)), 6.6vw, calc(128px * var(--z))); line-height: .86; letter-spacing: -.01em; color: var(--ink); margin: calc(18px * var(--z)) 0 calc(24px * var(--z)); }
+.fly-ad .t span { display: block; overflow: hidden; padding-bottom: .04em; }
+.fly-ad .t span.or { color: var(--or); }
+.fly-ad .t b { display: inline-block; font-weight: inherit; transform: translateY(110%) rotate(3deg); transform-origin: 100% 100%; transition: transform .5s cubic-bezier(.6, 0, .8, .2); }
+.fly-ad .b { max-width: calc(420px * var(--z)); color: var(--ink); opacity: .78; font-size: calc(16px * var(--z)); line-height: 1.6; margin-bottom: calc(26px * var(--z)); }
+.fly-ad .k, .fly-ad .b, .fly-ad .btn { opacity: 0; transform: translateY(calc(18px * var(--z))); transition: opacity .35s, transform .5s var(--ease); }
+.fly-ad.in .k, .fly-ad.in .b, .fly-ad.in .btn { opacity: 1; transform: none; transition: opacity .7s, transform .9s var(--ease); }
+.fly-ad.in .k i { transform: none; transition-delay: .15s; }
+.fly-ad.in .t b { transform: none; transition: transform 1s var(--ease); transition-delay: calc(.08s + var(--i) * .09s); }
+.fly-ad.in .b { transition-delay: .5s; } .fly-ad.in .btn { transition-delay: .62s; }
+.fly-ad.out .t b { transform: translateY(-110%); }
+.fly-ad.out .k, .fly-ad.out .b, .fly-ad.out .btn { transform: translateY(calc(-18px * var(--z))); }
+.fly-ad .ad-go { position: absolute; left: 50%; bottom: calc(34px * var(--z)); transform: translateX(-50%); display: grid; gap: calc(10px * var(--z)); justify-items: center; font-size: calc(10.5px * var(--z)); letter-spacing: .2em; text-transform: uppercase; color: var(--mut); opacity: 0; transition: opacity .5s; }
+.fly-ad.in .ad-go { opacity: 1; transition-delay: .8s; }
+.fly-ad .ad-go i { width: calc(160px * var(--z)); height: 1px; background: var(--line2); position: relative; }
+.fly-ad .ad-go i::after { content: ""; position: absolute; inset: 0; background: var(--or); transform-origin: 0 50%; transform: scaleX(var(--p)); }
 .m3-copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .m3-copy > * { max-width: min(calc(470px * var(--z)), 36vw); }
 .m3-kick { font-size: calc(11px * var(--z)); letter-spacing: .16em; text-transform: uppercase; color: var(--or-ink); margin-bottom: calc(16px * var(--z)); }

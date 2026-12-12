@@ -29,6 +29,17 @@ type Opts = {
   hud: HTMLElement;
   hudTracks: HTMLElement;
   onReady?: () => void;
+  /** Optional hand-off: when the mount is done, the airframe flies out of this stage (drawn on `canvas`,
+   *  a fixed full-screen overlay), stops at `stop`, then lands on `pad`, further down. Desktop only. */
+  flight?: {
+    canvas: HTMLCanvasElement; pad: HTMLElement;
+    /** One stop on the way: `stop` is an empty box inside the pinned (sticky) section `hold`. The airframe
+     *  arrives there as `hold` pins, stays put while it's pinned, and leaves when it unpins. */
+    stop: HTMLElement; hold: HTMLElement;
+    /** A pause on the way down: an empty spacer the page holds still over once its top reaches `pauseAnchor` × the
+     *  viewport height. The airframe slows to a hover at a fixed spot for it, then flies on. */
+    pause?: HTMLElement | null; pauseAnchor?: number;
+  };
 };
 
 type Dock = { x: number; y: number; s: number };
@@ -41,9 +52,14 @@ const GROUND_Y = -2.3;
 const OR = 0xe85d2f;
 const ss = (a: number, b: number, x: number) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
+/** Flight hand-off. Resting on the pad: tilt (radians), size (× pad width) and restFace, the on-screen direction its nose
+ *  points (x right, y down = toward you). stopFace: same, while it waits at the stop. pauseAt / pauseW: where it hovers
+ *  (× viewport) and how wide (× viewport width) while the page pauses; pauseFace, where it looks meanwhile. Directions are on screen, so they don't depend on
+ *  the camera angle the mount scene ended on. */
+const FLY = { restPitch: 0.16, restRoll: -0.12, restScale: 1.08, stopFace: [1, 0.22] as const, restFace: [-1, 0.9] as const, pauseAt: [0.36, 0.6] as const, pauseW: 0.3, pauseFace: [1, 0.3] as const };
 const terrainY = (x: number, z: number) => GROUND_Y + 0.1 * Math.sin(x * 0.55 + 1.3) * Math.cos(z * 0.47) + 0.06 * Math.sin(x * 1.7 + z * 1.1);
 
-export function createMountScene({ canvas, section, stage, steps, hud, hudTracks, onReady }: Opts): MountScene {
+export function createMountScene({ canvas, section, stage, steps, hud, hudTracks, onReady, flight }: Opts): MountScene {
   const small = matchMedia("(max-width: 900px)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -327,7 +343,7 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
   const lastA = [0, 0, 0];
   let sel = 0, prevSel = -1, swapT = -1e9;
   let auto: { t0: number } | null = null;
-  let A = 0, scrollT = 0, W = 1, H = 1, fit = 1;
+  let A = 0, lastTh = 0.62, scrollT = 0, W = 1, H = 1, fit = 1;
   let mx = 0, my = 0, pmx = 0, pmy = 0;
   const right = new THREE.Vector3(1, 0, 0), tmp = new THREE.Vector3();
 
@@ -339,12 +355,13 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
     fit = W / H < 1 ? Math.min(2.2, 0.8 * (H / W)) : 1;
     if (W > 900) camera.setViewOffset(W, H, -W * 0.16, H * 0.02, W, H); else camera.setViewOffset(W, H, 0, H * 0.06, W, H);
     camera.updateProjectionMatrix();
+    if (fr) { fr.setSize(W, H, false); if (flying) { snapCam(); measure(); } }
   }
   const readScroll = () => {
     const r = section.getBoundingClientRect();
-    scrollT = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    scrollT = Math.min(1, Math.max(0, -r.top / Math.max(1, (r.height - innerHeight) * (fly ? 0.85 : 1)))); // with a flight, finish early so the hand-off starts from the settled pose
   };
-  const onScroll = () => { readScroll(); auto = null; };
+  const onScroll = () => { readScroll(); auto = null; flightCheck(); };
   const onPointer = (e: PointerEvent) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; };
 
   function placeModule(i: number, a: number, now: number) {
@@ -409,7 +426,7 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
   }
 
   const bounds = [[0, 0.1], [0.1, 0.55], [0.55, 0.66], [0.66, 1]];
-  let last = performance.now(), raf = 0, running = false, ready = false, disposed = false;
+  let last = performance.now(), raf = 0, running = false, ready = false, disposed = false, scanK = 1, scanH = 1;
 
   function tick(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -422,6 +439,7 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
     right.set(Math.cos(th), 0, -Math.sin(th));
 
     frames.forEach((f, i) => {
+      if (flying && i === sel) return; // it's in the flight overlay now
       const incoming = i === sel, outgoing = i === prevSel && sw < 1;
       f.visible = incoming || outgoing;
       if (!f.visible) return;
@@ -435,10 +453,14 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
     });
 
     const fd = frames[sel].userData as FrameData;
-    mods[sel].getWorldPosition(tmp); tmp.y -= 0.27 * fd.dock.s;
-    const h = Math.max(0.4, tmp.y - GROUND_Y);
-    scan.position.copy(tmp);
-    updateScan(ss(0.66, 0.8, A) * sw, now, h);
+    // the ground scan fades out once the airframe has left (its rays would hang from empty air)
+    scanK += ((flying ? 0 : 1) - scanK) * Math.min(1, dt * 5);
+    if (!flying) {
+      mods[sel].getWorldPosition(tmp); tmp.y -= 0.27 * fd.dock.s;
+      scanH = Math.max(0.4, tmp.y - GROUND_Y);
+      scan.position.copy(tmp);
+    }
+    updateScan(ss(0.66, 0.8, A) * sw * scanK, now, scanH);
 
     const stepIdx = A < 0.1 ? 0 : A < 0.55 ? 1 : A < 0.66 ? 2 : 3;
     steps.forEach((s, k) => {
@@ -447,14 +469,258 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
     });
 
     const radius = prevSel >= 0 && sw < 1 ? (frames[prevSel].userData as FrameData).radius * (1 - sw) + fd.radius * sw : fd.radius;
-    const sc = ss(0.6, 1, A), ph = 0.07 + 0.36 * ss(0.45, 1, A) - pmy * 0.12, dist = radius * (3.55 + 0.55 * sc) * fit;
-    camera.position.set(dist * Math.cos(ph) * Math.sin(th), -0.45 + dist * Math.sin(ph), dist * Math.cos(ph) * Math.cos(th));
-    camera.lookAt(0, -0.7 - 0.55 * sc, 0);
+    aimCamera(th, A, radius); lastTh = th;
+    if (!flying) snapCam();
 
-    for (const s of spinners) s.rotation.y += dt * (reduce ? 2 : 34);
+    if (!flying) for (const s of spinners) s.rotation.y += dt * (reduce ? 2 : 34);
     renderer.render(scene, camera);
     if (!ready) { ready = true; onReady?.(); }
     raf = requestAnimationFrame(tick);
+  }
+
+  function aimCamera(th: number, a: number, radius: number) {
+    const sc = ss(0.6, 1, a), ph = 0.07 + 0.36 * ss(0.45, 1, a) - pmy * 0.12, dist = radius * (3.55 + 0.55 * sc) * fit;
+    camera.position.set(dist * Math.cos(ph) * Math.sin(th), -0.45 + dist * Math.sin(ph), dist * Math.cos(ph) * Math.cos(th));
+    camera.lookAt(0, -0.7 - 0.55 * sc, 0);
+  }
+
+  /* ---------- flight: once the mount is done, the airframe leaves this stage and lands on flight.pad ----------
+     The selected airframe moves into a second, transparent full-screen scene whose camera is a frozen copy of
+     this one, so the hand-off is pixel-exact. Its path is a pure function of scroll, so scrolling back reverses it:
+     lift off with the stage → cruise small at the top right → settle into the pad, then ride along with it. */
+  const fly = flight && !small && !reduce ? flight : null;
+  const fcam = new THREE.PerspectiveCamera(30, 1, 0.1, 80), fscene = new THREE.Scene(), fv = new THREE.Vector3();
+  const base = { pos: new THREE.Vector3(), rot: new THREE.Euler(), d: 1, w: 1, ox: 0, oy: 0, cx: 0, cy: 0 };
+  let fr: THREE.WebGLRenderer | null = null, fenv: THREE.WebGLRenderTarget | null = null;
+  let flying = false, snapped = false, flyOn = false, flyRaf = 0, flyLast = 0;
+  if (fly) {
+    fr = new THREE.WebGLRenderer({ canvas: fly.canvas, antialias: true, alpha: true });
+    fr.setPixelRatio(Math.min(devicePixelRatio, 2));
+    fr.outputColorSpace = THREE.SRGBColorSpace; fr.toneMapping = THREE.ACESFilmicToneMapping; fr.setClearColor(0x000000, 0);
+    const pm = new THREE.PMREMGenerator(fr); fenv = pm.fromScene(new RoomEnvironment(), 0.04); pm.dispose();
+    fscene.environment = fenv.texture; fscene.environmentIntensity = 0.75;
+    const k = new THREE.DirectionalLight(0xffffff, 2.2); k.position.set(3.5, 8, 4.5);
+    fscene.add(k, new THREE.HemisphereLight(0xffffff, 0xd8d0c4, 0.55));
+  }
+  function snapCam() {
+    camera.updateMatrixWorld();
+    fcam.position.copy(camera.position); fcam.quaternion.copy(camera.quaternion);
+    fcam.projectionMatrix.copy(camera.projectionMatrix); fcam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+    fcam.updateMatrixWorld(); snapped = true;
+  }
+  /** Hand-off pose → its screen box (origin, box centre, width) through the flight camera. Re-run on resize. */
+  function measure() {
+    const f = frames[sel];
+    f.position.copy(base.pos); f.rotation.copy(base.rot); f.updateMatrixWorld(true);
+    box3.setFromObject(f);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    corners.forEach((v, i) => {
+      v.set(i & 1 ? box3.max.x : box3.min.x, i & 2 ? box3.max.y : box3.min.y, i & 4 ? box3.max.z : box3.min.z).project(fcam);
+      const px = (v.x * 0.5 + 0.5) * W, py = (-v.y * 0.5 + 0.5) * H;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    });
+    fv.copy(base.pos).project(fcam);
+    Object.assign(base, { d: fcam.position.distanceTo(base.pos), w: Math.max(1, x1 - x0), ox: (fv.x * 0.5 + 0.5) * W, oy: (-fv.y * 0.5 + 0.5) * H, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 });
+  }
+  function screenBox(o: THREE.Object3D) {
+    o.updateMatrixWorld(true); box3.setFromObject(o);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    corners.forEach((v, i) => {
+      v.set(i & 1 ? box3.max.x : box3.min.x, i & 2 ? box3.max.y : box3.min.y, i & 4 ? box3.max.z : box3.min.z).project(fcam);
+      const px = (v.x * 0.5 + 0.5) * W, py = (-v.y * 0.5 + 0.5) * H;
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+    });
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(1, x1 - x0) };
+  }
+  const baseScale = new THREE.Vector3(1, 1, 1);
+  function takeoff() {
+    const f = frames[sel];
+    if (!snapped) { aimCamera(0.62 + 1.25, 1, (f.userData as FrameData).radius); snapCam(); } // page opened below the stage
+    if (A < 0.999) { A = 1; aimCamera(lastTh, 1, (f.userData as FrameData).radius); snapCam(); }
+    placeModule(sel, 1, performance.now()); M.orange.emissiveIntensity = 0;
+    base.pos.copy(f.position); base.rot.copy(f.rotation); baseScale.copy(f.scale);
+    scene.remove(f); fscene.add(f); f.visible = true;
+    flying = true; measure();
+    renderer.render(scene, camera); // the stage, without it — same frame as the overlay's first draw
+    fly!.canvas.style.visibility = "visible";
+  }
+  function landBack() {
+    const f = frames[sel];
+    fscene.remove(f); scene.add(f); f.position.copy(base.pos); f.rotation.copy(base.rot); f.scale.copy(baseScale);
+    flying = false;
+    renderer.render(scene, camera); // back on the stage before the overlay hides: no empty frame
+    fly!.canvas.style.visibility = "hidden";
+  }
+  const angDiff = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b)); // a − b, shortest way
+  const gp1 = new THREE.Vector3(), gp2 = new THREE.Vector3();
+  /** Screen point → where its camera ray crosses the horizontal plane y = py (into `out`). */
+  function onPlane(px: number, py: number, planeY: number, out: THREE.Vector3) {
+    out.set((px / W) * 2 - 1, -(py / H) * 2 + 1, 0.5).unproject(fcam).sub(fcam.position);
+    const k = Math.abs(out.y) > 1e-4 ? (planeY - fcam.position.y) / out.y : 1;
+    return out.multiplyScalar(k).add(fcam.position);
+  }
+  const bez = (a: number, b: number, c: number, d: number, t: number) => { const m = 1 - t; return m * m * m * a + 3 * m * m * t * b + 3 * m * t * t * c + t * t * t * d; };
+  /** The whole flight as a pure function of scroll. s = px scrolled since the stage let go. */
+  function flightPlan(s: number, sF: number) {
+    const vh = innerHeight, pr = fly!.pad.getBoundingClientRect(), hr = fly!.hold.getBoundingClientRect(), st = fly!.stop.getBoundingClientRect();
+    const sPin = s + hr.top, sUnpin = Math.max(sPin, s + hr.bottom - vh);                 // hold pins / unpins
+    const D = Math.max(sUnpin + 1, pr.top + pr.height / 2 - vh / 2 + s);                  // pad reaches mid-screen
+    // clear the widest product name: the stop's right edge stops short of the leftmost title glyph
+    let nameL = Infinity;
+    fly!.hold.querySelectorAll(".lu-name span").forEach((e) => { const r = e.getBoundingClientRect(); if (r.width) nameL = Math.min(nameL, r.left); });
+    const right = Math.min(st.right, nameL - W * 0.008), stopW = Math.max(40, (right - st.left) * 1.3) /* measured box runs ~30% wider than the silhouette */, stopX = right - (right - st.left) / 2;
+    const stopPinnedY = st.top + st.height / 2 - Math.max(0, sPin - s) + Math.max(0, s - sUnpin);
+    const stopY = (q: number) => stopPinnedY + Math.max(0, sPin - q) - Math.max(0, q - sUnpin);
+    const padX = pr.left + pr.width / 2, padY = (q: number) => pr.top + pr.height / 2 - (q - s), restW = pr.width * FLY.restScale;
+    /** screen-box centre + width at scroll q, and which leg: 0 take-off → stop, 1 holding, 2 stop → pad, 3 landed */
+    const path = (q: number): [number, number, number, number, number] => {
+      if (q < sPin) { // leg 1: lift off the stage, arc up and over, settle into the stop from the upper right
+        const k = ss(0, sPin, q);
+        return [
+          bez(base.cx, base.cx + W * 0.06, stopX + W * 0.28, stopX, k),
+          bez(base.cy, base.cy - H * 0.16, stopPinnedY - H * 0.26, stopPinnedY, k),
+          bez(base.w, base.w * 0.6, stopW * 1.15, stopW, k), 0, k];
+      }
+      if (q <= sUnpin) return [stopX, stopY(q), stopW, 1, 1];
+      if (q < D && sF > sUnpin && sF < D) { // with a pause: stop → hover spot (slowing to a halt), then on to the pad
+        const fx = W * FLY.pauseAt[0], fy = H * FLY.pauseAt[1], fw = W * FLY.pauseW;
+        if (q <= sF) { // dive down past the copy, levelling out to the right into the hover spot
+          const k = ss(sUnpin, sF, q), y0 = stopY(q);
+          return [bez(stopX, stopX + W * 0.02, fx - W * 0.14, fx, k), bez(y0, fy + H * 0.02, fy, fy, k), bez(stopW, stopW * 1.2, fw, fw, k), 2, k * 0.5];
+        }
+        // one gentle curve straight on to the pad (no corners); the nose swings round to its resting heading on the way
+        const k = ss(sF, D, q);
+        return [bez(fx, fx + W * 0.16, padX - W * 0.14, padX, k), bez(fy, fy - H * 0.03, H / 2 + H * 0.02, H / 2, k), bez(fw, fw * 1.1, restW * 0.9, restW, k), 2, 0.5 + k * 0.5];
+      }
+      if (q < D) { // leg 2: dive down past the copy, sweep right and up, then swoop down-left onto the pad (nose-first, as it rests)
+        const k = ss(sUnpin, D, q), y0 = stopY(q);
+        return [
+          bez(stopX, stopX + W * 0.05, padX + W * 0.16, padX, k),
+          bez(y0, H * 0.66, H / 2 - H * 0.26, H / 2, k),
+          bez(stopW, stopW * 1.25, restW * 0.9, restW, k), 2, k];
+      }
+      return [padX, padY(q), restW, 3, 1];
+    };
+    return { s, D, sPin, sUnpin, sF, path, stopX, stopPinnedY, padX, active: s > 0 && pr.bottom > -vh * 0.4 };
+  }
+  function flightState() {
+    const sr = section.getBoundingClientRect(), raw = innerHeight - sr.bottom;
+    // the pause: u = raw scroll past its start; while it holds, the page (and so the flight) doesn't move
+    let c = 0, sF = -1;
+    const pz = fly!.pause;
+    if (pz && pz.offsetHeight) {
+      const u = innerHeight * (fly!.pauseAnchor ?? 0.5) - pz.getBoundingClientRect().top;
+      c = Math.min(pz.offsetHeight, Math.max(0, u));
+      sF = raw - u; // = flight scroll at which it starts
+    }
+    return flightPlan(raw - c, sF);
+  }
+  /** Direction of travel at scroll q, *down the page* (screen motion + the scroll under it), laid onto the
+   *  horizontal plane through the airframe ("down the page" = toward you). Returns yaw, or null if still. */
+  function travelYaw(path: (q: number) => number[], q: number, planeY: number) {
+    // where it slows to a halt (the pause), look further along the path for the direction
+    let dx = 0, dy = 0;
+    for (const h of [14, 60, 200]) {
+      const a = path(q - h), b = path(q + h);
+      dx = b[0] - a[0]; dy = b[1] - a[1] + 2 * h;
+      if (Math.hypot(dx, dy) >= 0.5 * h / 14) break;
+    }
+    if (Math.hypot(dx, dy) < 0.5) return null;
+    const d = 30 / Math.hypot(dx, dy), c = path(q);
+    onPlane(c[0], c[1], planeY, gp1); onPlane(c[0] + dx * d, c[1] + dy * d, planeY, gp2);
+    return Math.atan2(-(gp2.z - gp1.z), gp2.x - gp1.x);
+  }
+  /** Yaw that points the nose along a direction on screen (dx, dy), at screen point (px, py) — "down" = toward you. */
+  function screenYaw(px: number, py: number, dx: number, dy: number, planeY: number) {
+    onPlane(px, py, planeY, gp1); onPlane(px + dx * 30, py + dy * 30, planeY, gp2);
+    return Math.atan2(-(gp2.z - gp1.z), gp2.x - gp1.x);
+  }
+  function flyFrame(now: number) {
+    const { s, D, sPin, sUnpin, sF, path, stopX, stopPinnedY, padX, active } = flightState();
+    if (s <= 0) { if (flying) landBack(); return false; }
+    if (!flying) takeoff();
+    const t = now / 1000, f = frames[sel];
+    const [px, py, w, leg, k] = path(s);
+    const air = leg === 0 ? ss(0, 0.12, k) : 1;
+    const x = px, y = py + Math.sin(t * 1.6) * 4 * air; // gentle hover bob
+    // first guess: screen box centre → origin, back-projected at the distance that gives width w (placed after
+    // the rotation is known, below, then corrected against the measured screen box)
+    const sc = w / base.w;
+    let qx = x - (base.cx - base.ox) * sc, qy = y - (base.cy - base.oy) * sc, dist = base.d / sc;
+    const place = () => {
+      fv.set((qx / W) * 2 - 1, -(qy / H) * 2 + 1, 0.5).unproject(fcam).sub(fcam.position).normalize();
+      // past ~2× the hand-off distance it would leave the camera's depth range: shrink it there instead
+      const dc = Math.min(dist, base.d * 2);
+      f.position.copy(fcam.position).addScaledVector(fv, dc);
+      f.scale.copy(baseScale).multiplyScalar(dc / dist);
+    };
+    place();
+
+    // Heading: nose-first along each leg; it eases into a pose only where it comes to rest. At the stop it
+    // keeps the heading it arrived with, and turns to face the next leg while hovering, before it leaves.
+    const planeY = f.position.y;
+    const arrive = travelYaw(path, sPin * 0.82, planeY) ?? base.rot.y;
+    const depart = travelYaw(path, sUnpin + (D - sUnpin) * 0.2, planeY) ?? arrive;
+    // at the stop it faces down-right, toward the product name
+    const face = screenYaw(stopX, stopPinnedY, FLY.stopFace[0], FLY.stopFace[1], planeY);
+    const restYaw = screenYaw(padX, H / 2, FLY.restFace[0], FLY.restFace[1], planeY);
+    let pose: number, moving: number, rest = 0;
+    if (leg === 0) { pose = k < 0.5 ? base.rot.y : face; moving = ss(0, 0.4, k) * (1 - ss(0.78, 1, k)); }
+    else if (leg === 1) { pose = face + angDiff(depart, face) * ss(sPin + (sUnpin - sPin) * 0.85, sUnpin, s); moving = 0; }
+    else if (leg === 2) {
+      rest = ss(0.8, 1, k); moving = ss(0, 0.12, k) * (1 - ss(0.62, 1, k));
+      if (sF > sUnpin && sF < D) { // the pause: as it slows into the hover it turns to look ahead (it barely moves there)
+        const hover = ss(0.3, 0.46, k) * (1 - ss(0.54, 0.62, k));
+        pose = k < 0.3 ? depart : k < 0.62 ? screenYaw(W * FLY.pauseAt[0], H * FLY.pauseAt[1], FLY.pauseFace[0], FLY.pauseFace[1], planeY) : restYaw;
+        moving *= 1 - hover;
+      } else pose = k < 0.5 ? depart : restYaw;
+    }
+    else { pose = restYaw; moving = 0; rest = 1; }
+    let yaw = pose, roll = 0;
+    const travel = moving > 0 ? travelYaw(path, s, planeY) : null;
+    if (travel !== null) {
+      yaw = pose + angDiff(travel, pose) * moving;
+      // bank into the turn: how fast the direction of travel is swinging
+      const a = path(s - 14), b = path(s + 14), c = path(s + 42);
+      const turn = angDiff(Math.atan2(c[1] - b[1] + 28, c[0] - b[0]), Math.atan2(b[1] - a[1] + 28, b[0] - a[0]));
+      roll = Math.max(-0.3, Math.min(0.3, turn * 8)) * moving;
+    }
+    if (leg === 2 && sF > sUnpin && sF < D) {
+      // with the pause, the heading is layered so every hand-over is gradual: leave the stop → follow the path →
+      // look ahead while hovering → follow the path again → swing round to the resting heading while gliding in
+      const hoverYaw = screenYaw(W * FLY.pauseAt[0], H * FLY.pauseAt[1], FLY.pauseFace[0], FLY.pauseFace[1], planeY);
+      const hover = ss(0.3, 0.46, k) * (1 - ss(0.54, 0.62, k)), settle = ss(0.6, 0.97, k);
+      const tr = travelYaw(path, s, planeY) ?? depart;
+      let a = depart + angDiff(tr, depart) * ss(0, 0.12, k);
+      a += angDiff(hoverYaw, a) * hover;
+      a += angDiff(restYaw, a) * settle;
+      yaw = a;
+      const pa = path(s - 14), pb = path(s + 14), pc = path(s + 42);
+      const turn = angDiff(Math.atan2(pc[1] - pb[1] + 28, pc[0] - pb[0]), Math.atan2(pb[1] - pa[1] + 28, pb[0] - pa[0]));
+      roll = Math.max(-0.3, Math.min(0.3, turn * 8)) * ss(0, 0.12, k) * (1 - hover) * (1 - settle);
+      rest = ss(0.8, 1, k);
+    }
+    // yaw first (world up), then roll about the fuselage, then pitch: like an aircraft
+    f.rotation.set(base.rot.x + roll + FLY.restPitch * rest, yaw, base.rot.z + FLY.restRoll * rest, "YXZ");
+    // the hand-off offsets drift once the airframe turns: measure where its box really lands and correct
+    for (let i = 0; i < 2; i++) {
+      const b = screenBox(f);
+      qx += x - b.cx; qy += y - b.cy; dist *= b.w / w;
+      place();
+    }
+    return active;
+  }
+  function flyTick(now: number) {
+    const dt = Math.min(0.05, (now - flyLast) / 1000); flyLast = now;
+    const keep = flyFrame(now);
+    if (flying) { for (const s of spinners) s.rotation.y += dt * 34; fr!.render(fscene, fcam); }
+    if (keep) flyRaf = requestAnimationFrame(flyTick); else flyOn = false;
+  }
+  function flightCheck() {
+    if (!fly || disposed) return;
+    const { s, active } = flightState();
+    if (s <= 0 && flying) landBack();
+    if (active && !flyOn) { flyOn = true; flyLast = performance.now(); flyRaf = requestAnimationFrame(flyTick); }
   }
 
   // only render while the section is on screen
@@ -466,17 +732,19 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
   const ro = new ResizeObserver(resize); ro.observe(stage);
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("pointermove", onPointer, { passive: true });
-  resize(); readScroll();
+  resize(); readScroll(); flightCheck();
 
   return {
     select(i) {
+      if (flying) return;
       if (i === sel) { auto = { t0: performance.now() }; return; }
       prevSel = sel; sel = i; swapT = performance.now(); auto = { t0: performance.now() + 380 };
     },
-    replay() { auto = { t0: performance.now() }; },
+    replay() { if (!flying) auto = { t0: performance.now() }; },
     dispose() {
       disposed = true;
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      cancelAnimationFrame(raf); cancelAnimationFrame(flyRaf); io.disconnect(); ro.disconnect();
+      if (flying) { fscene.remove(frames[sel]); scene.add(frames[sel]); }
       removeEventListener("scroll", onScroll); removeEventListener("pointermove", onPointer);
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -485,6 +753,7 @@ export function createMountScene({ canvas, section, stage, steps, hud, hudTracks
         mats.forEach((x) => x.dispose());
       });
       carbonTex.dispose(); labelMat.map?.dispose(); envRT.dispose(); pmrem.dispose(); renderer.dispose();
+      fenv?.dispose(); fr?.dispose();
     },
   };
 }

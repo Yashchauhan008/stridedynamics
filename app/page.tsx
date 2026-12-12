@@ -10,6 +10,7 @@ import ModuleScene from "@/components/home/ModuleScene";
 import { HeroSlot, MountSlot } from "@/components/preview/Slots";
 import PreviewPanel from "@/components/preview/PreviewPanel";
 import Lineup from "@/components/home/Lineup";
+import FlightPause from "@/components/home/FlightPause";
 import Replay from "@/components/home/Replay";
 import BuiltFor from "@/components/home/BuiltFor";
 import GroundUp from "@/components/home/GroundUp";
@@ -135,10 +136,13 @@ export default function Home() {
       </section>
       <MountSlot><ModuleScene /></MountSlot>
       <Lineup products={PRODUCTS} />
+      <FlightPause />
 
       {/* 5 · PROOF — Delian dashboard: camera, map, telemetry, one playhead. Steps highlight in sync. */}
       <section className="sec proof" id="proof">
         <div className="wrap">
+          {/* landing spot for the airframe that flies down from the "One box" scene (ModuleScene) */}
+          <div id="fly-pad" className="fly-pad" aria-hidden="true" />
           <Head kicker="GNSS-denied flight test" title={["We cut the GNSS.", "Watch what happens."]} note="Satellite positioning is switched off mid-mission. The drone keeps flying its route and lands on its mark." />
           <div className="reveal"><Replay video={MEDIA.flightDemo} poster={MEDIA.poster} /></div>
           <ol className="explain" data-in>

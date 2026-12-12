@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MountScene } from "@/components/home/mount3d/engine";
+import { PAUSE_ANCHOR } from "@/components/home/FlightPause";
 
 /**
  * "One box. Bolt it under." — pinned scroll scene, studio-rendered in three.js
  * (ported from demos/mount-3d-3.html). Scroll mounts the Stride VPS module under the
  * chosen airframe, then the ground below is scanned. The toggle swaps airframes and
  * auto-plays the mount. The heading and steps are plain HTML, so they render server-side.
+ * Once the mount is done, the airframe takes off, stops at #fly-stop (in the pinned product lineup), then lands on #fly-pad
+ * (drawn on a fixed overlay canvas appended to <body>, so no ancestor can clip it).
  */
 const STEPS = [
   { h: "All-in-one", p: "Cameras, edge computer, IMU and barometer in a single sealed module." },
@@ -35,6 +38,11 @@ export default function ModuleScene() {
 
   useEffect(() => {
     let cancelled = false;
+    const pad = document.getElementById("fly-pad"), stop = document.getElementById("fly-stop");
+    const hold = stop?.closest("section") ?? null;
+    // the flight needs the product lineup pinned (it unpins on short screens)
+    const fly = pad && stop && hold && !matchMedia("(max-height: 640px)").matches ? Object.assign(document.createElement("canvas"), { className: "m3-fly" }) : null;
+    if (fly) { fly.setAttribute("aria-hidden", "true"); document.body.append(fly); }
     import("@/components/home/mount3d/engine").then(({ createMountScene }) => {
       if (cancelled || !canvas.current || !section.current || !stage.current || !hud.current || !tracks.current || !list.current) return;
       engine.current = createMountScene({
@@ -45,9 +53,10 @@ export default function ModuleScene() {
         hud: hud.current,
         hudTracks: tracks.current,
         onReady: () => setReady(true),
+        flight: fly && pad && stop && hold ? { canvas: fly, pad, stop, hold, pause: document.getElementById("fly-pause"), pauseAnchor: PAUSE_ANCHOR } : undefined,
       });
     });
-    return () => { cancelled = true; engine.current?.dispose(); engine.current = null; };
+    return () => { cancelled = true; engine.current?.dispose(); engine.current = null; fly?.remove(); };
   }, []);
 
   const pick = (i: number) => { setSel(i); engine.current?.select(i); };

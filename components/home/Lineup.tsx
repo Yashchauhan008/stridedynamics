@@ -41,6 +41,8 @@ export default function Lineup({ products }: { products: Product[] }) {
           </p>
         </div>
         <div className="lu-stage">
+          {/* stop for the airframe flying down from the "One box" scene (ModuleScene): left of the title, on its rule */}
+          <div id="fly-stop" className="fly-stop" aria-hidden="true" />
           {products.map((p, k) => (
             <article key={p.slug} className={`lu-item ${k === i ? "on" : ""} ${k < i ? "past" : ""} ${p.dark ? "dark" : ""}`}>
               <h3 className="lu-name" aria-label={p.name}>
